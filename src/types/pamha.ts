@@ -5,6 +5,7 @@ export type PageId =
   | 'solutions' 
   | 'developers' 
   | 'enterprise' 
+  | 'investors'
   | 'about' 
   | 'contact'
   | 'docs';
@@ -83,5 +84,15 @@ export interface ContactFormData {
   organization: string;
   inquiryType: 'general' | 'enterprise' | 'developers' | 'licensing' | 'research' | 'media';
   subject: string;
+  message: string;
+}
+
+export interface InvestorEnquiryData {
+  investorName: string;
+  workEmail: string;
+  firmOrOrganization: string;
+  investorType: string;
+  jurisdiction: string;
+  indicativeInterest: string;
   message: string;
 }

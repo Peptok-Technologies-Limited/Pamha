@@ -32,6 +32,8 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -74,22 +76,52 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     const result = validateEnterpriseEnquiry(formData);
-    
+
     if (!result.isValid) {
       setErrors(result.errors);
       return;
     }
 
     setIsSubmitting(true);
-    // Simulate enterprise enquiry submission
-    setTimeout(() => {
-      const ref = 'PAMHA-ENT-' + Math.floor(100000 + Math.random() * 900000);
-      setSubmittedRef(ref);
+    try {
+      const response = await fetch('/api/enterprise-enquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ...formData,
+          website: honeypot
+        })
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceId?: string;
+        error?: string;
+        errors?: Record<string, string>;
+      };
+
+      if (!response.ok || !payload.ok) {
+        if (payload.errors && Object.keys(payload.errors).length > 0) {
+          setErrors(payload.errors);
+        }
+        setSubmitError(
+          payload.error || 'Unable to send your enterprise enquiry right now. Please try again.'
+        );
+        return;
+      }
+
+      setSubmittedRef(payload.referenceId || 'PAMHA-ENT-SENT');
+    } catch {
+      setSubmitError('Network error while sending your enterprise enquiry. Please check your connection and try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 600);
+    }
   };
 
   return (
@@ -173,10 +205,10 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-display font-bold text-white">
-                Enquiry Successfully Received
+                Enterprise Enquiry Sent
               </h3>
               <p className="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-                Thank you for your interest in PAMHA. Our enterprise solutions architecture team has received your submission and will review your technical specifications.
+                Thank you for your interest in PAMHA. Your enterprise enquiry has been sent to our solutions architecture team for review.
               </p>
               <div className="inline-block p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-indigo-300">
                 Tracking Reference: <span className="font-bold text-white">{submittedRef}</span>
@@ -185,6 +217,7 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
                 <button
                   onClick={() => {
                     setSubmittedRef(null);
+                    setSubmitError(null);
                     setFormData({
                       organizationName: '',
                       contactPerson: '',
@@ -203,7 +236,30 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+              {/* Hidden honeypot field for spam mitigation */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="enterprise-website">Website</label>
+                <input
+                  type="text"
+                  id="enterprise-website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="p-4 rounded-lg bg-rose-950/50 border border-rose-500/40 flex items-start gap-3 text-xs sm:text-sm text-rose-200"
+                >
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 

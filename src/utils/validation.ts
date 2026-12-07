@@ -1,4 +1,4 @@
-import { EnterpriseEnquiryData, ContactFormData, PamhaModule } from '../types/pamha';
+import { EnterpriseEnquiryData, ContactFormData, InvestorEnquiryData, PamhaModule } from '../types/pamha';
 
 export function isValidEmail(email: string): boolean {
   if (!email || typeof email !== 'string') return false;
@@ -74,6 +74,46 @@ export function validateContactForm(data: Partial<ContactFormData>): {
 
   if (!data.message || data.message.trim().length < 10) {
     errors.message = 'Message must be at least 10 characters';
+  }
+
+  return {
+    isValid: Object.keys(errors).length === 0,
+    errors
+  };
+}
+
+export function validateInvestorEnquiry(data: Partial<InvestorEnquiryData>): {
+  isValid: boolean;
+  errors: Record<string, string>;
+} {
+  const errors: Record<string, string> = {};
+
+  if (!data.investorName || data.investorName.trim().length < 2) {
+    errors.investorName = 'Full name is required (at least 2 characters)';
+  }
+
+  if (!data.workEmail || !isValidEmail(data.workEmail)) {
+    errors.workEmail = 'Please provide a valid work email address';
+  }
+
+  if (!data.firmOrOrganization || data.firmOrOrganization.trim().length < 2) {
+    errors.firmOrOrganization = 'Firm, fund, or entity name is required';
+  }
+
+  if (!data.investorType || data.investorType.trim() === '') {
+    errors.investorType = 'Please select an investor profile';
+  }
+
+  if (!data.jurisdiction || data.jurisdiction.trim().length < 2) {
+    errors.jurisdiction = 'Jurisdiction or country is required';
+  }
+
+  if (!data.indicativeInterest || data.indicativeInterest.trim() === '') {
+    errors.indicativeInterest = 'Please select an indicative participation range';
+  }
+
+  if (!data.message || data.message.trim().length < 10) {
+    errors.message = 'Please include a brief note or investment thesis (at least 10 characters)';
   }
 
   return {

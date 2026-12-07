@@ -20,6 +20,7 @@ import { TechnologyView } from './components/technology/TechnologyView';
 import { SolutionsView } from './components/solutions/SolutionsView';
 import { DevelopersView } from './components/developers/DevelopersView';
 import { EnterpriseView } from './components/enterprise/EnterpriseView';
+import { InvestorsView } from './components/investors/InvestorsView';
 import { AboutView } from './components/about/AboutView';
 import { ContactView } from './components/contact/ContactView';
 import { DocsModal } from './components/docs/DocsModal';
@@ -27,7 +28,7 @@ import { DocsModal } from './components/docs/DocsModal';
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => {
     const hash = window.location.hash.replace('#', '') as PageId;
-    const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'about', 'contact'];
+    const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'investors', 'about', 'contact'];
     return validPages.includes(hash) ? hash : 'home';
   });
 
@@ -38,7 +39,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'about', 'contact'];
+      const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'investors', 'about', 'contact'];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
       }
@@ -109,6 +110,10 @@ export default function App() {
 
         {currentPage === 'enterprise' && (
           <EnterpriseView onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'investors' && (
+          <InvestorsView onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'about' && (

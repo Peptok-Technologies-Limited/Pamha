@@ -18,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
     { id: 'solutions', label: 'Solutions' },
     { id: 'developers', label: 'Developers' },
     { id: 'enterprise', label: 'Enterprise' },
+    { id: 'investors', label: 'Investors' },
     { id: 'about', label: 'About' },
   ];
 
@@ -41,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
         </button>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
           {navItems.map((item) => {
             const isActive = currentPage === item.id;
             return (

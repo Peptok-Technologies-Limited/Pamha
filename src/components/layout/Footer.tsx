@@ -102,6 +102,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
                 </button>
               </li>
               <li>
+                <button onClick={() => handleNav('investors')} className="hover:text-white transition-colors cursor-pointer text-left">
+                  Investors (Pre-Seed Round)
+                </button>
+              </li>
+              <li>
                 <button onClick={() => handleNav('enterprise')} className="hover:text-white transition-colors cursor-pointer text-left">
                   Enterprise Licensing
                 </button>

@@ -10,7 +10,8 @@ import {
   ShieldCheck, 
   MessageSquare,
   HelpCircle,
-  FileCheck2
+  FileCheck2,
+  AlertCircle
 } from 'lucide-react';
 
 interface ContactViewProps {
@@ -28,6 +29,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -52,8 +55,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     const result = validateContactForm(formData);
 
     if (!result.isValid) {
@@ -62,11 +66,41 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      const ref = 'PAMHA-MSG-' + Math.floor(100000 + Math.random() * 900000);
-      setSubmittedRef(ref);
+    try {
+      const response = await fetch('/api/contact-enquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ...formData,
+          website: honeypot
+        })
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceId?: string;
+        error?: string;
+        errors?: Record<string, string>;
+      };
+
+      if (!response.ok || !payload.ok) {
+        if (payload.errors && Object.keys(payload.errors).length > 0) {
+          setErrors(payload.errors);
+        }
+        setSubmitError(
+          payload.error || 'Unable to send your message right now. Please try again.'
+        );
+        return;
+      }
+
+      setSubmittedRef(payload.referenceId || 'PAMHA-MSG-SENT');
+    } catch {
+      setSubmitError('Network error while sending your message. Please check your connection and try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 550);
+    }
   };
 
   return (
@@ -104,10 +138,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-display font-bold text-white">
-                  Message Dispatched
+                  Message Sent
                 </h3>
                 <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                  Your inquiry has been logged in our communications queue. A department representative will reach out to your provided corporate email address.
+                  Thank you for contacting Peptok Technologies Limited. Your message has been sent and will be reviewed by our designated department team.
                 </p>
                 <div className="inline-block p-2.5 rounded bg-slate-950 border border-slate-800 text-xs font-mono text-indigo-300">
                   Reference: <span className="text-white font-bold">{submittedRef}</span>
@@ -116,6 +150,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
                   <button
                     onClick={() => {
                       setSubmittedRef(null);
+                      setSubmitError(null);
                       setFormData({
                         fullName: '',
                         workEmail: '',
@@ -132,7 +167,30 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {/* Hidden honeypot field for spam mitigation */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    type="text"
+                    id="contact-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-4 rounded-lg bg-rose-950/50 border border-rose-500/40 flex items-start gap-3 text-xs sm:text-sm text-rose-200"
+                  >
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
                 
                 {/* Full Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

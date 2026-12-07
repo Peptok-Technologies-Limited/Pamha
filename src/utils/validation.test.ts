@@ -4,6 +4,7 @@ import {
   isValidEmail,
   validateEnterpriseEnquiry,
   validateContactForm,
+  validateInvestorEnquiry,
   filterModulesByCategory,
   generateSimulationResponse
 } from './validation';
@@ -54,6 +55,30 @@ test('validateContactForm checks required fields properly', () => {
     message: 'We are inquiring about enterprise licensing for our upcoming digital wellness deployment.'
   });
   assert.equal(valid.isValid, true);
+});
+
+test('validateInvestorEnquiry validates required investor fields accurately', () => {
+  const invalid = validateInvestorEnquiry({
+    investorName: 'J',
+    workEmail: 'not-an-email'
+  });
+  assert.equal(invalid.isValid, false);
+  assert.ok(invalid.errors.investorName);
+  assert.ok(invalid.errors.workEmail);
+  assert.ok(invalid.errors.firmOrOrganization);
+  assert.ok(invalid.errors.investorType);
+
+  const valid = validateInvestorEnquiry({
+    investorName: 'Clara Thorne',
+    workEmail: 'clara@northbridge.vc',
+    firmOrOrganization: 'Northbridge Ventures',
+    investorType: 'Venture Capital / Pre-Seed Fund',
+    jurisdiction: 'United Kingdom',
+    indicativeInterest: '£50,000 – £150,000',
+    message: 'Interested in reviewing the pre-seed round data room and PAMHA technical roadmap.'
+  });
+  assert.equal(valid.isValid, true);
+  assert.equal(Object.keys(valid.errors).length, 0);
 });
 
 test('filterModulesByCategory correctly filters operational and development modules', () => {
