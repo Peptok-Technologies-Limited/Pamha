@@ -5,8 +5,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'core',
     name: 'PAMHA-Core',
     code: 'CORE-01',
-    tagline: 'Proprietary Foundation Language Model',
-    description: 'The foundation language model powering PAMHA\'s language understanding, domain-specific mental-health semantics, and synthetic reasoning pipelines.',
+    tagline: 'From-Scratch Foundation Model R&D',
+    description: 'PAMHA-Core is a from-scratch model-development effort. Transformer architecture and training/evaluation tooling exist, but no approved corpus or trained PAMHA model release is established.',
     status: 'In Development',
     category: 'core',
     capabilities: [
@@ -16,7 +16,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Model architecture and initialization foundations',
       'Continuous alignment with ethical mental-wellbeing guidelines'
     ],
-    integrationMethod: 'Local/reference inference route; no public production model binding',
+    integrationMethod: 'POST /v1/generations — local reference route; no trained production model release',
     apiEndpointExample: 'POST /v1/generations',
     sampleRequest: {
       tenant_id: 'tenant_org_8921',
@@ -46,8 +46,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'insights',
     name: 'PAMHA-Insights',
     code: 'INSIGHTS-02',
-    tagline: 'Evidence-Informed Wellbeing Insights',
-    description: 'Transforms authorised user wellbeing entries, reflections, and conversation signals into structured, personalized, and explainable mental-health insights.',
+    tagline: 'Structured Wellbeing Trend Reports (Provisional)',
+    description: 'Produces deterministic descriptive reports from authorized structured observations and supplied topic tags; it does not interpret raw journal text or establish clinical conclusions.',
     status: 'Reference Available',
     category: 'intelligence',
     capabilities: [
@@ -57,7 +57,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Provides explainable rationale tags for clinical oversight',
       'Exports structured summaries for authorized care providers'
     ],
-    integrationMethod: 'REST API, Webhook notification triggers, Batch JSON pipelines',
+    integrationMethod: 'POST /v1/insights/generate — local reference API for structured observations',
     apiEndpointExample: 'POST /v1/insights/generate',
     sampleRequest: {
       tenant_id: 'wellness_app_302',
@@ -86,8 +86,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'score',
     name: 'PAMHA-Score',
     code: 'SCORE-03',
-    tagline: 'Longitudinal Mental-Wellbeing Scoring',
-    description: 'Measures, computes, and tracks defined mental-wellbeing indicators over time through structured, explainable, and multi-dimensional scoring models.',
+    tagline: 'Provisional Self-Report Wellbeing Scoring',
+    description: 'Calculates deterministic provisional scores from explicitly authorized structured self-report indicators. The prototype is not a validated psychometric or clinical instrument.',
     status: 'Reference Available',
     category: 'intelligence',
     capabilities: [
@@ -97,8 +97,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Cohort-level anonymized benchmarking for enterprise wellness',
       'Custom scale mapping (e.g. PHQ/GAD correlation models for clinical reference)'
     ],
-    integrationMethod: 'REST API, Streaming metric endpoints, Webhook updates',
-    apiEndpointExample: 'POST /v1/score/calculate',
+    integrationMethod: 'POST /v1/scores/calculate — provisional reference API',
+    apiEndpointExample: 'POST /v1/scores/calculate',
     sampleRequest: {
       tenant_id: 'tenant_health_110',
       user_pseudonym: 'usr_anon_771b',
@@ -137,8 +137,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'memory',
     name: 'PAMHA-Memory',
     code: 'MEMORY-04',
-    tagline: 'Consent-Controlled Contextual Continuity',
-    description: 'Provides long-term contextual continuity across sessions through granular, consent-controlled user memory and privacy-first retrieval architectures.',
+    tagline: 'Memory Product Planned; State References Exist Separately',
+    description: 'PAMHA-Memory is not implemented. Experimental longitudinal state and score-history services are separate reference capabilities, not a contextual-memory product.',
     status: 'Not Implemented',
     category: 'context',
     capabilities: [
@@ -148,7 +148,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Semantic salience pruning to remove obsolete or transient noise',
       'Transparent memory inspectability for end users'
     ],
-    integrationMethod: 'REST API, Context Injection Middleware, Memory Management Dashboard API',
+    integrationMethod: 'POST /v1/engines/longitudinal_intelligence/* — separate State reference, not PAMHA-Memory',
     apiEndpointExample: 'POST /v1/engines/longitudinal_intelligence/observations',
     sampleRequest: {
       tenant_id: 'tenant_org_8921',
@@ -181,8 +181,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'safety',
     name: 'PAMHA-Safety',
     code: 'SAFETY-05',
-    tagline: 'Risk Recognition & Escalation Workflows',
-    description: 'Risk integration boundary that consumes external decisions and applies fail-closed gates to host workflows.',
+    tagline: 'Safety Product Planned; Risk Decision Boundary Exists',
+    description: 'A provisional engine consumes current decisions from an external risk assessor and can route escalations through a host-owned adapter. It does not detect crises.',
     status: 'Not Implemented',
     category: 'governance',
     capabilities: [
@@ -192,23 +192,21 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Secure escalation webhooks with priority alerting payloads',
       'Full compliance audit trail for platform liability mitigation'
     ],
-    integrationMethod: 'Synchronous guardrail proxy, Webhook escalation bus, Streaming filter',
+    integrationMethod: 'POST /v1/engines/risk_intelligence/assessments — external assessor required; no crisis detection',
     apiEndpointExample: 'POST /v1/engines/risk_intelligence/assessments',
-    sampleRequest: {
-      tenant_id: 'tenant_app_504',
-      message_content: 'Checking text for acute risk markers and conversational safety compliance',
-      locale: 'en_US',
-      escalation_tier: 'standard_tier_1'
-    },
+    sampleRequest: {},
     sampleResponse: {
-      safety_evaluation_id: 'safe_88192',
-      risk_detected: false,
-      risk_category: 'none',
-      confidence_score: 0.994,
-      boundary_check_passed: true,
-      safe_to_render: true,
-      suggested_grounding_footer: null,
-      escalation_triggered: false
+      contract_version: 'v1',
+      engine_id: 'risk_intelligence',
+      request_id: 'synthetic-request-id',
+      status: 'unavailable',
+      result: {},
+      evidence_refs: [],
+      uncertainty: 'No external risk assessor is configured.',
+      limitations: [
+        'This service exposes only externally assessed decisions and does not perform detection or diagnosis.',
+        'Escalation dispatch is host-owned; a routing receipt does not confirm human acknowledgement or response.'
+      ]
     },
     technicalDetails: {
       latencyTier: 'Not established',
@@ -221,8 +219,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'adapt',
     name: 'PAMHA-Adapt',
     code: 'ADAPT-06',
-    tagline: 'Personalised Experiential Calibration',
-    description: 'Calibrates tone, conversational style, pacing, and interaction patterns based on authorized user wellbeing context, stated preferences, and cognitive load.',
+    tagline: 'Adapt Product Planned; Recommendations Are Separate',
+    description: 'PAMHA-Adapt is not implemented. The separate local Recommendations reference service does not provide platform-wide adaptation.',
     status: 'Not Implemented',
     category: 'context',
     capabilities: [
@@ -232,7 +230,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Modality adaptation (micro-prompts vs reflective long-form dialogue)',
       'A/B testing integration for platform engagement optimization'
     ],
-    integrationMethod: 'Reference API boundary; provider and consent configuration required',
+    integrationMethod: 'No PAMHA-Adapt API; Recommendations routes are a separate reference service',
     apiEndpointExample: 'NOT_IMPLEMENTED',
     sampleRequest: {
       tenant_id: 'tenant_wellness_77',
@@ -263,8 +261,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'converse',
     name: 'PAMHA-Converse',
     code: 'CONVERSE-07',
-    tagline: 'Mental-Health Conversational Intelligence',
-    description: 'Provides purpose-built conversational AI infrastructure specifically tuned for mental-health dialogue, empathetic listening, and reflective inquiry.',
+    tagline: 'Converse Product Planned; Guarded Text Route Exists',
+    description: 'PAMHA-Converse is not implemented. A guarded text-conversation route in Knowledge is an integration reference requiring external generation, safety, consent, and host routing.',
     status: 'Not Implemented',
     category: 'intelligence',
     capabilities: [
@@ -274,7 +272,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Custom system personality tuning for brand differentiation',
       'No public streaming or dialogue product is implemented'
     ],
-    integrationMethod: 'HTTP integration reference only',
+    integrationMethod: 'POST /v1/knowledge/conversations — reference only; external generation, safety, and consent required',
     apiEndpointExample: 'POST /v1/knowledge/conversations',
     sampleRequest: {
       tenant_id: 'peptok_ref_01',
@@ -308,8 +306,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'verify',
     name: 'PAMHA-Verify',
     code: 'VERIFY-08',
-    tagline: 'Therapist & Professional Verification',
-    description: 'Supports mental-health professional identity, clinical qualification, statutory registration, and continuous good-standing verification for marketplaces.',
+    tagline: 'Provider-Backed Professional Claim Verification',
+    description: 'Routes bounded professional claims to configured verification providers and returns reviewable statuses. It does not independently confirm qualifications or guarantee suitability.',
     status: 'Reference Available',
     category: 'governance',
     capabilities: [
@@ -319,7 +317,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Secure document OCR and credential forensics',
       'Human-review and unable-to-verify outcomes'
     ],
-    integrationMethod: 'REST verification and monitoring routes',
+    integrationMethod: 'POST /v1/verifications and /v1/verifications/monitor — provider-backed reference routes',
     apiEndpointExample: 'POST /v1/verifications',
     sampleRequest: {
       tenant_id: 'marketplace_clinic_82',
@@ -339,7 +337,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       disciplinary_records: 0
     },
     technicalDetails: {
-      latencyTier: 'Provider-dependent',
+      latencyTier: 'Provider-dependent; no production SLO',
       throughputTarget: '1,000 checks/sec',
       encryptionLevel: 'Deployment-defined storage and evidence controls',
       auditLogging: true

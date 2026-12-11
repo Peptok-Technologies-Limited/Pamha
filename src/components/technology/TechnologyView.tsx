@@ -1,6 +1,7 @@
 import React from 'react';
-import { PageId } from '../../types/pamha';
+import { ModuleStatus, PageId } from '../../types/pamha';
 import { PAMHA_MODULES } from '../../data/modules';
+import { ReadinessStatus } from '../../data/capabilities';
 import { StatusBadge } from '../common/StatusBadge';
 import { 
   Cpu, 
@@ -18,6 +19,45 @@ interface TechnologyViewProps {
   onNavigate: (page: PageId) => void;
 }
 
+const MODULE_READINESS: Record<ModuleStatus, ReadinessStatus> = {
+  'Reference Available': 'Implemented but provisional',
+  'Partially Implemented': 'Implemented but provisional',
+  'Architectural Boundary': 'Under active development',
+  'Not Implemented': 'Planned future capability',
+  'In Development': 'Under active development',
+  Planned: 'Planned future capability'
+};
+
+interface ModuleStatusMatrixRow {
+  id: string;
+  name: string;
+  domainScope: string;
+  status: ReadinessStatus;
+  latencyStatus: string;
+  integrationInterface: string;
+}
+
+const recommendationsMatrixRow: ModuleStatusMatrixRow = {
+  id: 'recommendations',
+  name: 'PAMHA Recommendations',
+  domainScope: 'Four support pillars: Content, Coping Tools, Professional Help, and Support Groups',
+  status: 'Implemented but provisional',
+  latencyStatus: 'Not established',
+  integrationInterface: 'POST /v1/recommendations/generate — local reference API; consent and Safety providers required'
+};
+
+const moduleStatusRows: ModuleStatusMatrixRow[] = PAMHA_MODULES.flatMap((module) => {
+  const row: ModuleStatusMatrixRow = {
+    id: module.id,
+    name: module.name,
+    domainScope: module.tagline,
+    status: MODULE_READINESS[module.status],
+    latencyStatus: module.technicalDetails.latencyTier,
+    integrationInterface: module.integrationMethod
+  };
+  return module.id === 'score' ? [row, recommendationsMatrixRow] : [row];
+});
+
 export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) => {
   return (
     <div className="py-12 bg-[#070B14]">
@@ -32,7 +72,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
             Underlying AI & Data Architecture
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            An engineering breakdown of PAMHA's foundation language modeling research, modular inference pipelines, multi-tenant data enclaves, and rigorous ethical guardrails.
+            An engineering overview of PAMHA's from-scratch foundation-model research, backend service foundations, integration boundaries, and planned capabilities.
           </p>
         </div>
 
@@ -42,7 +82,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
           <div className="space-y-1 text-xs sm:text-sm">
             <span className="font-semibold text-white">Transparency & Factual Disclosure:</span>
             <p className="text-slate-300 leading-relaxed">
-              PAMHA distinguishes repository and reference capabilities from hosted production services. Discovery, knowledge, assessment, score, recommendation, verification, and engine composition contracts exist as reference or provider-gated implementations. The foundation model and several product experiences remain in development.
+              PAMHA is under development. The status labels below distinguish existing technical foundations, provisional implementations, active development, and planned capabilities. Local services and API contracts do not imply a hosted production service; the proprietary foundation model has not yet been trained.
             </p>
           </div>
         </div>
@@ -70,6 +110,9 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 General-purpose foundation models exhibit well-documented failure modes in emotional contexts: unwarranted sycophancy, premature advice-giving, or clinical over-diagnoses. PAMHA-Core is being designed specifically to address these limitations.
+              </p>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                The strategy is to develop a domain-specific foundation model from scratch, rather than present a fine-tuned third-party model as PAMHA. The core repository includes model architecture and training/evaluation foundations, but no approved corpus or trained PAMHA weights are established.
               </p>
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li className="flex items-start gap-2">
@@ -241,7 +284,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
               Full Module Status Matrix
             </h2>
             <p className="text-sm text-slate-300 mt-1">
-              Transparent overview of reference, provider-gated, and in-development capabilities across the PAMHA catalog.
+              Transparent status overview: existing technical foundation, implemented but provisional, under active development, or planned future capability.
+            </p>
+            <p className="text-xs text-slate-400 mt-2">
+              PAMHA Recommendations is a local four-pillar reference subsystem, not a hosted service. For planned products, adjacent reference routes do not mean the product module is available.
             </p>
           </div>
 
@@ -252,27 +298,27 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                   <th className="p-4 uppercase">Module Name</th>
                   <th className="p-4 uppercase">Domain Scope</th>
                   <th className="p-4 uppercase">Status</th>
-                  <th className="p-4 uppercase">Latency Target</th>
+                  <th className="p-4 uppercase">Latency / SLO Status</th>
                   <th className="p-4 uppercase">Integration Interface</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80 text-slate-300">
-                {PAMHA_MODULES.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-900/40 transition-colors">
+                {moduleStatusRows.map((row) => (
+                  <tr key={row.id} className="hover:bg-slate-900/40 transition-colors">
                     <td className="p-4 font-semibold text-white">
-                      {m.name}
+                      {row.name}
                     </td>
                     <td className="p-4 text-slate-400">
-                      {m.tagline}
+                      {row.domainScope}
                     </td>
                     <td className="p-4">
-                      <StatusBadge status={m.status} />
+                      <StatusBadge status={row.status} />
                     </td>
                     <td className="p-4 text-slate-400">
-                      {m.technicalDetails.latencyTier}
+                      {row.latencyStatus}
                     </td>
                     <td className="p-4 text-indigo-400">
-                      {m.integrationMethod.split(',')[0]}
+                      {row.integrationInterface}
                     </td>
                   </tr>
                 ))}

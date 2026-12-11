@@ -1,13 +1,30 @@
 import React from 'react';
 import { ModuleStatus } from '../../types/pamha';
+import { ReadinessStatus } from '../../data/capabilities';
 
 interface StatusBadgeProps {
-  status: ModuleStatus | 'Active';
+  status: ModuleStatus | 'Active' | ReadinessStatus;
   className?: string;
 }
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = '' }) => {
   // Rendering clean, unboxed metadata adhering to anti-pill guidelines
+  if (status === 'Existing technical foundation') {
+    return <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-cyan-300 tracking-tight ${className}`}>{status}</span>;
+  }
+
+  if (status === 'Implemented but provisional') {
+    return <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-300 tracking-tight ${className}`}>{status}</span>;
+  }
+
+  if (status === 'Under active development') {
+    return <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-amber-300 tracking-tight ${className}`}>{status}</span>;
+  }
+
+  if (status === 'Planned future capability') {
+    return <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-400 tracking-tight ${className}`}>{status}</span>;
+  }
+
   if (status === 'Reference Available') {
     return (
       <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-cyan-300 tracking-tight ${className}`}>

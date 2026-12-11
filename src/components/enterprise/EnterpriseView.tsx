@@ -130,13 +130,13 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
           <div className="text-xs font-mono font-medium text-indigo-400 mb-2">
-            Commercial Licensing & Dedicated Infrastructure
+            Future Integration & Development Partnerships
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight text-balance">
-            Enterprise Deployment & Technology Licensing
+            Discuss PAMHA's future enterprise integration
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Discuss PAMHA deployment within approved cloud or private environments, with contractual terms, operational controls, and privacy obligations assessed for the applicable jurisdiction.
+            PAMHA is under development. We welcome healthcare organisations, NHS teams, NGOs, research institutions, and technology partners to discuss potential integrations and help shape development and validation.
           </p>
         </div>
 
@@ -146,9 +146,9 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
             <div className="w-10 h-10 rounded-lg bg-indigo-950/60 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Server className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white">Dedicated VPC Enclaves</h3>
+            <h3 className="text-base font-semibold text-white">Deployment Models</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Discuss deployment of PAMHA services within an approved AWS, Google Cloud, Azure, or private environment. Actual isolation depends on the deployed topology.
+              Our architecture is being designed for flexible deployment. Dedicated environments and managed hosting are future options, not currently available services.
             </p>
           </div>
 
@@ -156,9 +156,9 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
             <div className="w-10 h-10 rounded-lg bg-indigo-950/60 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white">Healthcare Compliance</h3>
+            <h3 className="text-base font-semibold text-white">Governance &amp; Validation</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Execute standardized Business Associate Agreements (BAAs), custom audit logging pipelines, and customer-managed encryption keys (CMEK).
+              Discuss privacy, security, and validation needs with the team. No certification, BAA programme, or customer-managed key service is represented as currently established.
             </p>
           </div>
 
@@ -166,9 +166,9 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
             <div className="w-10 h-10 rounded-lg bg-indigo-950/60 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Scale className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white">Usage-Based Licensing</h3>
+            <h3 className="text-base font-semibold text-white">Proposed Commercial Model</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Flexible multi-tier licensing structured around your active patient or user volume, API request concurrency, and module scope.
+              Indicative pricing is available for discussion only. Commercial plans and usage-based licensing remain subject to confirmation before launch.
             </p>
           </div>
 
@@ -176,9 +176,9 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
             <div className="w-10 h-10 rounded-lg bg-indigo-950/60 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Key className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white">White-Label Freedom</h3>
+            <h3 className="text-base font-semibold text-white">Platform-Neutral Design</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Retain 100% of your branding, UI elements, and user data. PAMHA functions purely as an invisible, headless intelligence engine.
+              PAMHA is being designed as infrastructure that can integrate with existing products rather than replace their user experience.
             </p>
           </div>
         </div>
@@ -188,13 +188,13 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
           
           <div className="max-w-2xl mb-8">
             <div className="text-xs font-mono text-indigo-400 uppercase font-semibold mb-1">
-              ENTERPRISE CONSULTATION & PARTNERSHIP
+              DEVELOPMENT &amp; INTEGRATION CONVERSATION
             </div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
-              Initiate an Enterprise Integration Enquiry
+              Discuss a future integration
             </h2>
             <p className="text-sm text-slate-300 mt-2">
-              Connect with our solutions architecture team to discuss custom deployment topology, security requirements, and licensing structures.
+              Tell us about your organisation, users, and technical or research goals. An enquiry is an exploratory conversation, not an order for a live PAMHA service.
             </p>
           </div>
 

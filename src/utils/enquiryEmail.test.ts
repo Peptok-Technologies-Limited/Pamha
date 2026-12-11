@@ -35,6 +35,27 @@ test('validateContactPayloadServer validates required fields and inquiry departm
   assert.equal(valid.sanitized?.inquiryType, 'licensing');
 });
 
+test('contact inquiries route waitlist and development partnerships to their matching email labels', () => {
+  for (const [inquiryType, expectedLabel] of [
+    ['early_access', 'Early Access Waitlist'],
+    ['partnership', 'Development Partnership'],
+    ['research', 'Research & Validation Partnership']
+  ] as const) {
+    const payload = {
+      fullName: 'Alex Morgan',
+      workEmail: 'alex@example.org',
+      organization: 'Example Research Group',
+      inquiryType,
+      subject: 'PAMHA collaboration',
+      message: 'We would like to discuss development opportunities.'
+    };
+    const validated = validateContactPayloadServer(payload);
+    assert.equal(validated.isValid, true, `${inquiryType} should be accepted`);
+    const email = buildContactEmailPayload(payload, 'PAMHA-MSG-123456');
+    assert.ok(email.subject.includes(expectedLabel));
+  }
+});
+
 test('buildContactEmailPayload targets support@mypeptok.com and escapes HTML', () => {
   const payload = buildContactEmailPayload(
     {
@@ -51,7 +72,7 @@ test('buildContactEmailPayload targets support@mypeptok.com and escapes HTML', (
   assert.deepEqual(payload.to, [INVESTOR_RECIPIENT_EMAIL]);
   assert.equal(payload.reply_to.includes('\n'), false);
   assert.equal(payload.subject.includes('\r'), false);
-  assert.ok(payload.subject.includes('Enterprise Deployment & VPC'));
+  assert.ok(payload.subject.includes('Future Enterprise Integration'));
   assert.ok(payload.subject.includes('PAMHA-MSG-654321'));
   assert.equal(payload.html.includes('<img'), false);
   assert.ok(payload.html.includes('&lt;img src=x onerror=alert(1)&gt;'));

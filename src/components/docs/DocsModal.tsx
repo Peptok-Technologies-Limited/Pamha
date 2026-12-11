@@ -153,11 +153,15 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
                   </div>
                   <div className="relative">
                     <pre className="p-4 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">
-{`curl https://api.example.org/v1/capabilities \\
-  -H "Authorization: Bearer $PAMHA_ACCESS_TOKEN" \\
+{`# Illustrative only: replace with an independently deployed PAMHA gateway.
+curl https://YOUR_DEPLOYMENT_HOST/v1/capabilities \\
+  -H "Authorization: Bearer <deployment-issued-token>" \\
   -H "X-PAMHA-API-Version: v1"`}
                     </pre>
                   </div>
+                  <p className="text-[11px] text-amber-300">
+PAMHA does not currently provide a hosted public endpoint or issue API credentials.
+                  </p>
                 </div>
               </div>
             )}
@@ -175,13 +179,12 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
 
                 <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono space-y-2">
                   <div className="text-indigo-400 font-semibold">REQUIRED HEADERS:</div>
-                  <div className="text-slate-300"><span className="text-white">Authorization:</span> Bearer &lt;YOUR_API_KEY&gt;</div>
-                  <div className="text-slate-300"><span className="text-white">X-PAMHA-Tenant-ID:</span> &lt;YOUR_ORGANISATION_TENANT_ID&gt;</div>
+                  <div className="text-slate-300"><span className="text-white">Authorization:</span> Bearer &lt;deployment-issued token&gt;</div>
                   <div className="text-slate-300"><span className="text-white">Content-Type:</span> application/json</div>
                 </div>
 
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Never commit access tokens into frontend repositories. Client applications must authenticate through a backend or a separately deployed, trusted session mechanism.
+                  Authentication describes an integration boundary, not a currently available PAMHA credential service. A deployment operator must configure trusted identity and authorization; never commit access tokens into frontend repositories.
                 </p>
               </div>
             )}
@@ -193,7 +196,7 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
                     Tenant Architecture & Isolation
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Tenant-scoped operations derive identity from the verified principal. Deployment controls must enforce:
+                    Tenant-scoped operations are designed to derive identity from a verified principal. A production deployment must implement and verify controls such as:
                   </p>
                 </div>
 
@@ -204,11 +207,11 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-400 font-mono">•</span>
-                    <span>Each tenant can configure custom safety escalation webhooks and local emergency resources.</span>
+                    <span>Custom safety webhooks and local emergency-resource routing are future integration work, not available PAMHA services.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-400 font-mono">•</span>
-                    <span>Optional customer-managed encryption keys (CMEK) can be backed by AWS KMS, GCP KMS, or Azure Key Vault.</span>
+                    <span>Encryption key management, including any customer-managed key option, must be designed and implemented for a future deployment.</span>
                   </li>
                 </ul>
               </div>

@@ -164,8 +164,8 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                     </p>
                   </div>
                   <div className="mt-4 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                    <span>Integration: Native API</span>
-                    <span className="text-emerald-400">Active Node</span>
+                    <span>Interface: Reference contract</span>
+                    <span className="text-amber-300">Architecture node</span>
                   </div>
                 </div>
               ))}
@@ -177,10 +177,10 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
         <div className="mb-20">
           <div className="max-w-2xl mb-8">
             <h2 className="text-2xl font-display font-bold text-white">
-              Platform Boundary Guarantees
+              Platform Governance Boundaries
             </h2>
             <p className="text-sm text-slate-300 mt-2">
-              Rigorous contractual and technical specifications governing data handling and tenancy.
+              PAMHA's architecture is designed around data-governance and tenancy boundaries. Production enforcement depends on a configured deployment.
             </p>
           </div>
 
@@ -190,10 +190,10 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                 <Database className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold text-white mb-2">
-                Multi-Tenant Isolation
+                Tenant-Scoped Design
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Tenant identity is derived from verified authentication and applied to tenant-scoped contracts. CMEK, database RLS, encryption, and cross-tenant controls depend on the deployed operator configuration.
+                Service contracts support tenant-scoped identity. Production isolation, encryption, database controls, and key management must be implemented and verified by the deployment operator.
               </p>
             </div>
 

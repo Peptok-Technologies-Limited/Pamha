@@ -44,7 +44,7 @@ export const SolutionsView: React.FC<SolutionsViewProps> = ({ onNavigate }) => {
             Tailored Intelligence Infrastructure by Organisation Type
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Whether powering consumer conversational apps or enterprise employee wellbeing programs, PAMHA provides modular backend capabilities configured to your compliance and delivery model.
+            PAMHA is being designed to support consumer mental-health apps, wellbeing programmes, healthcare, and research. The architecture and integration concepts are under development; services are not generally available.
           </p>
         </div>
 

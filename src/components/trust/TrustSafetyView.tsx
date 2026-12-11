@@ -7,12 +7,12 @@ interface TrustSafetyViewProps {
 }
 
 const controls = [
-  { icon: LockKeyhole, title: 'Identity and authorization', status: 'Partially implemented', text: 'OIDC bearer adapters, tenant principals, scopes, and revocation hooks exist. Production identity, secret lifecycle, MFA evidence, and shared rate limiting remain deployment responsibilities.' },
-  { icon: Database, title: 'Tenant and contextual governance', status: 'Architecture + reference', text: 'Tenant identity is derived from authenticated principals. Subject consent, purpose, provenance, correction, and deletion interfaces are staged rather than guaranteed by the composition gateway.' },
-  { icon: Eye, title: 'Data minimization and provenance', status: 'Architecture + reference', text: 'Opaque correlation IDs and provenance fields are supported in bounded contracts. Audit retention, consent records, deletion propagation, and cross-system storage require a deployed implementation.' },
-  { icon: Scale, title: 'Model boundaries', status: 'In development', text: 'Generated outputs are constrained and explicit non-diagnostic limits are defined in the code. No clinically evaluated model is shipped as default, and model suitability must be independently assessed.' },
-  { icon: AlertTriangle, title: 'Safety and escalation', status: 'Boundary implemented', text: 'Risk routes fail closed when external decisions are missing or unavailable. Crisis detection and staffed jurisdiction-specific escalation are host responsibilities.' },
-  { icon: ShieldCheck, title: 'Human oversight', status: 'Required at integration', text: 'Clinical summaries require verified professional authorization and human review. PAMHA does not replace clinical judgment or provide emergency services.' }
+  { icon: LockKeyhole, title: 'Identity and authorization', status: 'Implemented but provisional', text: 'OIDC bearer adapters, tenant principals, scopes, and revocation hooks exist. Production identity, secret lifecycle, MFA evidence, and shared rate limiting remain deployment responsibilities.' },
+  { icon: Database, title: 'Tenant and contextual governance', status: 'Implemented but provisional', text: 'Tenant identity is derived from authenticated principals. Subject consent, purpose, provenance, correction, and deletion interfaces are staged rather than guaranteed by the composition gateway.' },
+  { icon: Eye, title: 'Data minimization and provenance', status: 'Implemented but provisional', text: 'Opaque correlation IDs and provenance fields are supported in bounded contracts. Audit retention, consent records, deletion propagation, and cross-system storage require a deployed implementation.' },
+  { icon: Scale, title: 'Model boundaries', status: 'Under active development', text: 'Service contracts define explicit non-diagnostic limits. No trained PAMHA model is available, and model suitability requires future independent assessment.' },
+  { icon: AlertTriangle, title: 'Safety and escalation', status: 'Implemented but provisional', text: 'Risk routes fail closed when external decisions are missing or unavailable. Crisis detection and staffed jurisdiction-specific escalation are host responsibilities.' },
+  { icon: ShieldCheck, title: 'Human oversight', status: 'Planned future capability', text: 'Human review must be included in future integrations for clinical workflows. PAMHA does not provide a clinician-in-the-loop service, replace clinical judgment, or provide emergency services.' }
 ];
 
 export const TrustSafetyView: React.FC<TrustSafetyViewProps> = ({ onNavigate }) => (
@@ -30,7 +30,7 @@ export const TrustSafetyView: React.FC<TrustSafetyViewProps> = ({ onNavigate }) 
         {controls.map(({ icon: Icon, title, status, text }) => (
           <article key={title} className="p-6 rounded-xl bg-[#0B1120] border border-slate-800">
             <Icon className="w-5 h-5 text-indigo-400 mb-4" />
-            <div className="text-[11px] font-mono text-emerald-400 mb-2">{status}</div>
+            <div className={`text-[11px] font-mono mb-2 ${status === 'Under active development' ? 'text-amber-300' : status === 'Planned future capability' ? 'text-slate-400' : 'text-sky-300'}`}>{status}</div>
             <h2 className="text-base font-semibold text-white mb-2">{title}</h2>
             <p className="text-xs text-slate-300 leading-relaxed">{text}</p>
           </article>

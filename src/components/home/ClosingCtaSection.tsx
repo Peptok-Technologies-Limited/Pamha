@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageId } from '../../types/pamha';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, FlaskConical, Rocket, Users } from 'lucide-react';
 
 interface ClosingCtaSectionProps {
   onNavigate: (page: PageId) => void;
@@ -19,44 +19,45 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({ onNavigate
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         
         <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-indigo-400 mb-4">
-          <span>Enterprise & Developer Access</span>
+          <span>Development, Research & Investment</span>
           <span aria-hidden="true">·</span>
-          <span>Inquire Today</span>
+          <span>Help Shape What Comes Next</span>
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight text-balance">
-          Build the future of mental-health intelligence.
+          Help build the future of mental-health intelligence.
         </h2>
 
         <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed text-balance">
-          Whether you are building a mental-health application, developing a digital wellness platform or exploring enterprise AI infrastructure, PAMHA provides a foundation for your next generation of intelligent experiences.
+          PAMHA is under development. Explore the technical foundations, join the early-access waitlist, partner on research and validation, discuss future integration, or invest in the work.
         </p>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
-            onClick={() => onNavigate('enterprise')}
-            className="w-full sm:w-auto px-7 py-3.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded-md transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer group"
-          >
-            <span>Partner with PAMHA</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </button>
-
-          <button
-            onClick={() => onNavigate('contact')}
-            className="w-full sm:w-auto px-7 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Mail className="w-4 h-4 text-slate-400" />
-            <span>Contact Our Team</span>
-          </button>
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left">
+          {[
+            { icon: BookOpen, title: 'Explore the Technology', detail: 'See the architecture and model-development vision.', page: 'technology' as PageId },
+            { icon: Rocket, title: 'Join Early Access', detail: 'Register interest ahead of a future launch.', page: 'contact' as PageId },
+            { icon: FlaskConical, title: 'Partner in Development', detail: 'Research, validation, and co-development conversations.', page: 'contact' as PageId },
+            { icon: Building2, title: 'Discuss Enterprise Integration', detail: 'Explore future use cases and deployment needs.', page: 'enterprise' as PageId },
+            { icon: Users, title: 'Invest in PAMHA', detail: 'Support development, validation, and eventual launch.', page: 'investors' as PageId }
+          ].map(({ icon: Icon, title, detail, page }) => (
+            <button
+              key={title}
+              onClick={() => onNavigate(page)}
+              className="p-5 rounded-xl bg-[#0B1120] border border-slate-800 hover:border-indigo-500/50 transition-colors"
+            >
+              <Icon className="w-5 h-5 text-indigo-400 mb-4" />
+              <span className="block text-sm font-semibold text-white">{title}</span>
+              <span className="block mt-2 text-xs leading-relaxed text-slate-400">{detail}</span>
+              <span className="inline-flex items-center gap-1 mt-4 text-xs font-semibold text-indigo-300">
+                Learn more <ArrowRight className="w-3 h-3" />
+              </span>
+            </button>
+          ))}
         </div>
 
-        <div className="mt-8 text-xs font-mono text-slate-400 flex items-center justify-center gap-4 flex-wrap">
-          <span>Dedicated Enclaves Available</span>
-          <span aria-hidden="true">·</span>
-          <span>Versioned API Contracts</span>
-          <span aria-hidden="true">·</span>
-          <span>Peptok Technologies Limited</span>
-        </div>
+        <p className="mt-6 text-xs text-slate-400">
+          Research partnerships welcome: universities, mental-health researchers, NGOs, NHS organisations, and research institutions.
+        </p>
 
       </div>
     </section>

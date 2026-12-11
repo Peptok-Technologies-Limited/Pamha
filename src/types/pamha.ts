@@ -85,7 +85,7 @@ export interface ContactFormData {
   fullName: string;
   workEmail: string;
   organization: string;
-  inquiryType: 'general' | 'enterprise' | 'developers' | 'licensing' | 'research' | 'media';
+  inquiryType: 'general' | 'enterprise' | 'developers' | 'licensing' | 'research' | 'early_access' | 'partnership' | 'media';
   subject: string;
   message: string;
 }

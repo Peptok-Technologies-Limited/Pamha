@@ -27,11 +27,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
     },
     {
       title: 'User Consent Sovereignty',
-      description: 'Wellbeing data belongs strictly to the individual. All contextual memory, longitudinal metrics, and reflections are subject to granular user consent, transparent auditability, and immediate erasure.'
+      description: 'PAMHA is designed around user consent and data minimisation. Consent enforcement, auditability, and deletion propagation require a validated host deployment.'
     },
     {
       title: 'Algorithmic Explainability',
-      description: 'Mental health intelligence cannot be a black box. PAMHA-Score and PAMHA-Insights generate explainable rationale vectors for every score change and cognitive theme.'
+      description: 'PAMHA-Score and PAMHA-Insights have provisional reference implementations intended to support interpretable outputs. They are not clinically validated or generally available.'
     }
   ];
 

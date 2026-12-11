@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
           <div className="lg:col-span-2 space-y-4">
             <Logo size="md" showSubtitle />
             <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
-              Powering the next generation of mental-health and digital wellbeing platforms through adaptive AI intelligence infrastructure.
+              Building platform-neutral mental-health intelligence and model infrastructure for the wider ecosystem.
             </p>
             <div className="text-xs text-slate-300 font-mono space-y-1">
               <p>Developed & owned by Peptok Technologies Limited.</p>
@@ -45,12 +45,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
               </li>
               <li>
                 <button onClick={() => handleNav('technology')} className="hover:text-white transition-colors cursor-pointer text-left">
-                  PAMHA-Core Engine
+                  Technology & Model R&amp;D
                 </button>
               </li>
               <li>
                 <button onClick={() => handleNav('platform')} className="hover:text-white transition-colors cursor-pointer text-left">
-                  Multi-Tenant Security
+                  Tenant & Consent Boundaries
                 </button>
               </li>
               <li>
@@ -107,8 +107,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNav('investors')} className="hover:text-white transition-colors cursor-pointer text-left">
-                  Investors (Pre-Seed Round)
+                <button onClick={() => handleNav('resources')} className="hover:text-white transition-colors cursor-pointer text-left">
+                  Research &amp; Resources
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('investors')} className="hover:text-white transition-colors cursor-pointer text-left font-semibold text-indigo-300">
+                  Invest in PAMHA
                 </button>
               </li>
               <li>
@@ -118,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
               </li>
               <li>
                 <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer text-left">
-                  Contact Sales & Research
+                  Early Access &amp; Partnerships
                 </button>
               </li>
               <li>
@@ -138,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDocs }) => {
         {/* Clinical Disclaimer & Copyright Bar */}
         <div className="pt-8 border-t border-slate-800/80 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-300">
           <p className="max-w-2xl leading-relaxed">
-            <span className="font-semibold text-slate-200">Notice:</span> PAMHA is an independent, platform-agnostic Mental Health Backend Intelligence Layer developed by Peptok Technologies Limited. It provides infrastructure for licensed third-party platforms and does not provide emergency medical treatment, crisis rescue, or clinical diagnoses.
+            <span className="font-semibold text-slate-200">Development notice:</span> PAMHA is an independent, platform-neutral mental-health technology platform under development by Peptok Technologies Limited. It is not a clinical provider, and its emerging capabilities are not presented as generally available or clinically validated.
           </p>
           <div className="shrink-0 text-slate-300 font-mono">
             © {currentYear} Peptok Technologies Limited. All rights reserved.

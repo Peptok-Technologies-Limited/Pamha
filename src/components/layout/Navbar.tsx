@@ -14,12 +14,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
 
   const navItems: { id: PageId; label: string }[] = [
     { id: 'platform', label: 'Platform' },
+    { id: 'technology', label: 'Technology' },
     { id: 'solutions', label: 'Solutions' },
     { id: 'developers', label: 'Developers' },
     { id: 'pricing', label: 'Pricing' },
     { id: 'trust', label: 'Trust & Safety' },
     { id: 'resources', label: 'Resources' },
     { id: 'enterprise', label: 'Enterprise' },
+    { id: 'investors', label: 'Investors' },
     { id: 'about', label: 'Company' },
   ];
 
@@ -43,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
         </button>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300">
+        <nav className="hidden xl:flex items-center gap-3 text-xs font-medium text-slate-300">
           {navItems.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -73,16 +75,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
           </button>
 
           <button
-            onClick={() => handleNavClick('enterprise')}
+            onClick={() => handleNavClick('contact')}
             className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded-md transition-colors whitespace-nowrap cursor-pointer shadow-sm shadow-indigo-600/20"
           >
-            Get API Access
+            Early Access
           </button>
 
           {/* Mobile menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors"
+            className="xl:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors"
             aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -93,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
 
       {/* Polished Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B1120] border-b border-slate-800 px-4 pt-3 pb-6 shadow-2xl animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden bg-[#0B1120] border-b border-slate-800 px-4 pt-3 pb-6 shadow-2xl animate-in slide-in-from-top-2 duration-200">
           <div className="space-y-1">
             <button
               onClick={() => handleNavClick('home')}
@@ -129,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
                 onClick={() => handleNavClick('contact')}
                 className="w-full text-center px-4 py-2.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 rounded-md transition-colors"
               >
-                Contact Sales
+                Join Early Access
               </button>
             </div>
           </div>

@@ -133,7 +133,7 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
       title: 'Development',
       subtitle: 'Platform & Foundational Model Engineering',
       description:
-        "Advance Peptok's reference integration while continuing PAMHA-Core foundation-model R&D and governed longitudinal-state development."
+        "Advance PAMHA's from-scratch foundation-model research, platform engineering, governed state infrastructure, and a future Peptok reference integration."
     },
     {
       index: '02',
@@ -141,15 +141,15 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
       title: 'Validation',
       subtitle: 'Safety Guardrails & Benchmark Evaluation',
       description:
-        'Conduct structured safety boundary benchmarking, affective alignment testing, ethical oversight review, and statutory practitioner verification readiness across target jurisdictions.'
+        'Fund technical evaluation, safety-boundary benchmarking, research partnerships, and independent validation work before any clinical or commercial claims are made.'
     },
     {
       index: '03',
       icon: Rocket,
-      title: 'Initial Market Deployment',
-      subtitle: 'Reference Rollout & Ecosystem Onboarding',
+      title: 'Future Launch Preparation',
+      subtitle: 'Reference Rollout & Ecosystem Readiness',
       description:
-        'Execute the initial market launch of Peptok as our reference implementation and onboard early third-party digital wellbeing platforms onto PAMHA’s multi-tenant API infrastructure.'
+        'Prepare for a staged launch only after technical, operational, and validation milestones are met; develop future reference and ecosystem integration opportunities.'
     }
   ];
 
@@ -171,15 +171,15 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-[1.1] text-balance">
-                  Invest in Peptok
+                  Invest in PAMHA's Development
                 </h1>
 
                 <p className="text-xl sm:text-2xl font-display font-semibold text-indigo-300 leading-snug text-balance">
-                  Building the future of connected mental well-being.
+                  Building intelligence infrastructure for the mental-health ecosystem.
                 </p>
 
                 <p className="text-base text-slate-300 leading-relaxed max-w-2xl">
-                  Peptok is seeking to raise £500,000 in pre-seed funding to accelerate the development, validation and initial market deployment of its mental-health social networking platform and proprietary intelligence technology, PAMHA (Peptok Adaptive Mental Health AI)—a domain-specific foundational AI model for mental wellbeing.
+                  Peptok Technologies Limited is seeking £500,000 in pre-seed funding to develop and validate its mental-health platform and PAMHA, an emerging intelligence infrastructure project. PAMHA's from-scratch foundation model remains under development and has not been trained or clinically validated.
                 </p>
               </div>
 

@@ -19,8 +19,8 @@ export const ResourcesView: React.FC<ResourcesViewProps> = ({ onNavigate }) => (
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
         {[
           { icon: BookOpen, title: 'Developer API', text: 'Contracts, authentication boundaries, and discovery routes.', action: 'developers' as PageId },
-          { icon: FlaskConical, title: 'Research Collaboration', text: 'Evaluation and responsible research discussions.', action: 'contact' as PageId },
-          { icon: Building2, title: 'Peptok Case Study', text: 'PAMHA as Peptok’s reference integration.', action: 'platform' as PageId },
+          { icon: FlaskConical, title: 'Research Collaboration', text: 'Universities, researchers, NGOs, NHS organisations, and research institutions can discuss development and validation partnerships.', action: 'contact' as PageId },
+          { icon: Building2, title: 'Peptok Reference Vision', text: 'Explore the intended relationship between Peptok and PAMHA; this is not a claim of a live integration.', action: 'platform' as PageId },
           { icon: FileText, title: 'Trust Centre', text: 'Security, privacy, safety, and model limitations.', action: 'trust' as PageId }
         ].map(({ icon: Icon, title, text, action }) => (
           <button key={title} onClick={() => onNavigate(action)} className="p-6 text-left rounded-xl bg-[#0B1120] border border-slate-800 hover:border-indigo-500/40 transition-colors">

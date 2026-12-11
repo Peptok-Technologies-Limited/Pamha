@@ -7,10 +7,12 @@ import {
 
 const VALID_INQUIRY_TYPES: Record<ContactFormData['inquiryType'], string> = {
   general: 'General Corporate Enquiry',
-  enterprise: 'Enterprise Deployment & VPC',
-  developers: 'Developer Integration & SDKs',
-  licensing: 'Technology Licensing & Commercials',
-  research: 'Academic & Clinical Research Collaboration',
+  enterprise: 'Future Enterprise Integration',
+  developers: 'Developer Architecture & Early Integration',
+  licensing: 'Proposed Licensing Discussion',
+  research: 'Research & Validation Partnership',
+  early_access: 'Early Access Waitlist',
+  partnership: 'Development Partnership',
   media: 'Media, Press & Analyst Relations'
 };
 

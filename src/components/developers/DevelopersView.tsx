@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { PageId } from '../../types/pamha';
 import { PAMHA_MODULES } from '../../data/modules';
-import { generateSimulationResponse } from '../../utils/validation';
 import { 
   Terminal, 
   Code2, 
@@ -11,7 +10,6 @@ import {
   Key, 
   Layers, 
   ShieldCheck, 
-  Webhook, 
   AlertTriangle, 
   BookOpen,
   ArrowRight
@@ -31,20 +29,11 @@ export const DevelopersView: React.FC<DevelopersViewProps> = ({
   const [selectedModuleId, setSelectedModuleId] = useState<string>(initialModuleId);
   const [activeCodeTab, setActiveCodeTab] = useState<'typescript' | 'python' | 'curl'>('typescript');
   const [copiedCode, setCopiedCode] = useState(false);
-  const [isSimulating, setIsSimulating] = useState(false);
-  const [simulationResult, setSimulationResult] = useState<ReturnType<typeof generateSimulationResponse> | null>(null);
 
   const activeModule = PAMHA_MODULES.find(m => m.id === selectedModuleId) || PAMHA_MODULES[6]; // converse by default
 
-  const handleRunSimulation = () => {
-    setIsSimulating(false);
-    setSimulationResult(null);
-  };
-
   const handleModuleSelect = (modId: string) => {
     setSelectedModuleId(modId);
-    const mod = PAMHA_MODULES.find(m => m.id === modId) || activeModule;
-    setSimulationResult(null);
   };
 
   // Generate code snippet dynamically based on tab and active module
@@ -53,7 +42,8 @@ export const DevelopersView: React.FC<DevelopersViewProps> = ({
     const reqJson = JSON.stringify(activeModule.sampleRequest, null, 2);
 
     if (activeCodeTab === 'typescript') {
-      return `const response = await fetch('https://api.example.org${endpoint}', {
+      return `// Illustrative request only; PAMHA has no hosted public API endpoint.
+const response = await fetch('https://api.pamha.example${endpoint}', {
   method: 'POST',
   headers: {
     'Authorization': \`Bearer \${process.env.PAMHA_ACCESS_TOKEN}\`,
@@ -67,13 +57,13 @@ console.log(payload);`;
     }
 
     if (activeCodeTab === 'python') {
-      return `import os
+      return `# Illustrative request only; PAMHA has no hosted public API endpoint.
 import requests
 
 response = requests.post(
-    "https://api.example.org${endpoint}",
+    "https://api.pamha.example${endpoint}",
     headers={
-        "Authorization": f"Bearer {os.environ['PAMHA_ACCESS_TOKEN']}",
+        "Authorization": "Bearer <host-configured-token>",
         "Content-Type": "application/json",
     },
     json=${JSON.stringify(activeModule.sampleRequest, null, 4)},
@@ -83,9 +73,9 @@ print(response.status_code)
 print(response.json())`;
     }
 
-    return `curl -X POST https://api.example.org${endpoint} \\
-  -H "Authorization: Bearer $PAMHA_API_KEY" \\
-  -H "X-PAMHA-Tenant-ID: your_org_tenant_id" \\
+    return `# Illustrative request only; PAMHA has no hosted public API endpoint.
+curl -X POST https://api.pamha.example${endpoint} \\
+  -H "Authorization: Bearer <host-configured-token>" \\
   -H "Content-Type: application/json" \\
   -d '${JSON.stringify(activeModule.sampleRequest)}'`;
   };
@@ -98,7 +88,7 @@ print(response.json())`;
 
   const docChapters = [
     { num: '01', title: 'Discovery', desc: 'Capability and engine registry routes' },
-    { num: '02', title: 'Authentication', desc: 'OIDC bearer tokens and trusted Cognito-style adapters' },
+    { num: '02', title: 'Authentication', desc: 'Host-configured identity and service authentication boundaries' },
     { num: '03', title: 'Tenant and Consent', desc: 'Tenant principals, purpose scopes, and host consent verification' },
     { num: '04', title: 'Knowledge APIs', desc: 'Governed search, retrieval, and guarded answer boundaries' },
     { num: '05', title: 'Insights APIs', desc: 'Descriptive structured-trend reports' },
@@ -116,20 +106,20 @@ print(response.json())`;
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
           <div className="text-xs font-mono font-medium text-indigo-400 mb-2">
-            Developer Documentation & Sandbox
+            Developer Architecture &amp; Documentation Preview
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight text-balance">
-            Integrate mental-health intelligence into your application.
+            Explore the integration architecture PAMHA is developing.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Discover PAMHA capabilities through versioned HTTP contracts. Tenant, credential, consent, provider, and production gateway responsibilities remain deployment-specific.
+            Review API design, schemas, and early integration concepts. These materials are previews: PAMHA has no generally available hosted API or runnable sandbox.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
               onClick={() => onNavigate('pricing')}
               className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-md transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>View API Pricing &amp; Credit Plans</span>
+              <span>              View Indicative Pricing</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
@@ -147,33 +137,33 @@ print(response.json())`;
           <div className="p-5 rounded-xl bg-[#0B1120] border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-indigo-400 text-xs font-mono">
               <Key className="w-4 h-4" />
-              <span>AUTHENTICATION</span>
+              <span>IDENTITY BOUNDARY</span>
             </div>
-            <h3 className="text-sm font-semibold text-white">Scoped API Credentials</h3>
+            <h3 className="text-sm font-semibold text-white">Host-Configured Identity</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Authenticate via tenant-bound API keys and ephemeral user session tokens. Never expose master keys to client apps.
+              The host deployment must configure authentication and authorization. PAMHA does not issue public API keys or user tokens today.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[#0B1120] border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-indigo-400 text-xs font-mono">
               <Layers className="w-4 h-4" />
-              <span>TENANCY</span>
+              <span>TENANCY BOUNDARY</span>
             </div>
-            <h3 className="text-sm font-semibold text-white">Tenant-Isolated Namespaces</h3>
+            <h3 className="text-sm font-semibold text-white">Tenant-Scoped Contracts</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Every API call requires a verified `X-PAMHA-Tenant-ID` header. Requests are executed within isolated container enclaves.
+              Repository contracts accept scoped principals; production isolation depends on the operator's identity, storage, and deployment controls.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[#0B1120] border border-slate-800 space-y-2">
             <div className="flex items-center gap-2 text-indigo-400 text-xs font-mono">
-              <Webhook className="w-4 h-4" />
-              <span>WEBHOOKS</span>
+              <AlertTriangle className="w-4 h-4" />
+              <span>PLANNED CAPABILITY</span>
             </div>
-            <h3 className="text-sm font-semibold text-white">Event Alert Buses</h3>
+            <h3 className="text-sm font-semibold text-white">Event Notifications</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Receive webhook dispatches for therapist license suspensions, safety escalations, and longitudinal score anomalies.
+              Webhook delivery and automated alerting are future integration capabilities, not currently available PAMHA services.
             </p>
           </div>
 
@@ -184,7 +174,7 @@ print(response.json())`;
             </div>
             <h3 className="text-sm font-semibold text-white">Consent Tagging</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Pass `consented_scopes` in headers or payloads. PAMHA models deterministically prune context outside authorized scopes.
+              Consent and purpose boundaries are part of the service design. Production enforcement requires configured host verification and integration controls.
             </p>
           </div>
         </div>
@@ -195,10 +185,10 @@ print(response.json())`;
           <div className="p-5 sm:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#090E1A]">
             <div>
               <div className="text-xs font-mono font-medium text-indigo-400 uppercase tracking-wider">
-                Development Sandbox Preview
+                API Design Preview
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-white">
-                PAMHA API Sandbox Status
+                Example Request Shapes
               </h2>
             </div>
 
@@ -275,15 +265,14 @@ print(response.json())`;
               {/* Execution Action */}
               <div className="pt-2 flex items-center justify-between">
                 <span className="text-xs font-mono text-amber-300">
-                  Target: Preview only — no hosted sandbox endpoint configured
+                  This code is illustrative and cannot call a live PAMHA service.
                 </span>
                 <button
-                  onClick={handleRunSimulation}
                   disabled
                   className="px-5 py-2.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-md transition-all flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
                 >
-                  <Play className={`w-3.5 h-3.5 ${isSimulating ? 'animate-spin' : ''}`} />
-                  <span>Sandbox unavailable</span>
+                  <Play className="w-3.5 h-3.5" />
+                  <span>Not available to run</span>
                 </button>
               </div>
 
@@ -294,36 +283,20 @@ print(response.json())`;
               
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400">PREVIEW RESPONSE STATUS</span>
-                  {simulationResult && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-emerald-400 font-semibold">{simulationResult.statusCode} {simulationResult.statusText}</span>
-                      <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span className="text-slate-400">{simulationResult.latencyMs}ms</span>
-                    </div>
-                  )}
+                  <span className="text-slate-400">SAMPLE RESPONSE</span>
                 </div>
 
                 {/* Headers Strip */}
-                {simulationResult && (
-                  <div className="p-3 rounded bg-slate-950 border border-slate-800/80 text-[11px] font-mono text-slate-400 space-y-1">
-                    <div className="text-indigo-400 font-semibold mb-1">Response Headers:</div>
-                    <div>x-pamha-request-id: <span className="text-slate-200">{simulationResult.headers['x-pamha-request-id']}</span></div>
-                    <div>x-pamha-tenant-isolation: <span className="text-emerald-400">{simulationResult.headers['x-pamha-tenant-isolation']}</span></div>
-                    <div>content-type: <span className="text-slate-200">{simulationResult.headers['content-type']}</span></div>
-                  </div>
-                )}
-
                 {/* JSON Body */}
                 <div className="relative">
                   <pre className="p-4 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto max-h-[300px] leading-relaxed">
-                    {simulationResult ? JSON.stringify(simulationResult.data, null, 2) : '// Preview payloads are not live PAMHA responses'}
+                    {'// Sample payloads are documentation examples, not live PAMHA responses'}
                   </pre>
                 </div>
               </div>
 
               <div className="text-xs text-slate-400 font-mono">
-                This panel may show local example payloads only. It does not call PAMHA, and no public API endpoint or credential lifecycle is configured by this website.
+                This documentation preview does not call PAMHA. API availability, credential issuance, and hosted sandbox access are not yet offered.
               </div>
 
             </div>

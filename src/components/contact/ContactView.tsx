@@ -23,7 +23,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
     fullName: '',
     workEmail: '',
     organization: '',
-    inquiryType: 'general',
+    inquiryType: 'early_access',
     subject: '',
     message: ''
   });
@@ -36,10 +36,12 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
 
   const inquiryTypes = [
     { id: 'general', label: 'General Corporate Enquiry' },
-    { id: 'enterprise', label: 'Enterprise Deployment & VPC' },
-    { id: 'developers', label: 'Developer Integration & SDKs' },
-    { id: 'licensing', label: 'Technology Licensing & Commercials' },
-    { id: 'research', label: 'Academic & Clinical Research Collaboration' },
+    { id: 'enterprise', label: 'Future Enterprise Integration' },
+    { id: 'developers', label: 'Developer Architecture & Early Integration' },
+    { id: 'licensing', label: 'Proposed Licensing Discussion' },
+    { id: 'early_access', label: 'Early Access Waitlist' },
+    { id: 'partnership', label: 'Development Partnership' },
+    { id: 'research', label: 'Research & Validation Partnership' },
     { id: 'media', label: 'Media, Press & Analyst Relations' }
   ];
 
@@ -116,7 +118,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
             Contact the PAMHA Team
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Direct your inquiry to the appropriate engineering, licensing, or clinical research team at Peptok Technologies Limited.
+            Join the early-access waitlist, explore a development or research partnership, or contact the team about future integration opportunities.
           </p>
         </div>
 
@@ -129,7 +131,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate }) => {
               Send a Direct Message
             </h2>
             <p className="text-xs text-slate-400 mb-6">
-              All messages are routed directly to designated department leads with a 1-business-day response SLA.
+              Share your interests and intended use. The team will review your enquiry and follow up when appropriate.
             </p>
 
             {submittedRef ? (

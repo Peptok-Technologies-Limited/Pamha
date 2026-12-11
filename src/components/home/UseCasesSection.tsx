@@ -25,7 +25,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onNavigate }) 
             Intelligence for the entire mental-health ecosystem.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Mental-health applications, digital wellness platforms, professional networks, healthcare organisations, and research teams can evaluate PAMHA through bounded integration contracts.
+            PAMHA is being designed for mental-health applications, digital wellness platforms, professional networks, healthcare organisations, and research teams. Integration opportunities are exploratory while the platform is under development.
           </p>
         </div>
 

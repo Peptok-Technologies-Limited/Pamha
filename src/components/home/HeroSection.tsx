@@ -14,28 +14,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
       id: 'mental_health_app',
       name: 'Mental-Health Apps',
       protocol: 'Reference HTTP',
-      activeModules: ['PAMHA-Converse', 'PAMHA-Safety'],
-      description: 'Companion apps can integrate scoped conversational, consent, and external safety-routing boundaries.'
+      activeModules: ['Knowledge API', 'Risk integration boundary'],
+      description: 'Development teams can evaluate the guarded conversation interface alongside host-provided safety, consent, and escalation services.'
     },
     {
       id: 'wellness_platform',
       name: 'Digital Wellness',
-      protocol: 'Batch JSON API',
+      protocol: 'Reference HTTP',
       activeModules: ['PAMHA-Insights', 'PAMHA-Score'],
-      description: 'Mindfulness and habit platforms transforming raw user reflections into longitudinal wellbeing scoring.'
+      description: 'Provisional reference services work with structured, authorized observations; they do not establish clinical outcomes.'
     },
     {
       id: 'therapy_marketplace',
       name: 'Therapy Marketplaces',
-      protocol: 'Credential Webhooks',
-      activeModules: ['PAMHA-Verify', 'PAMHA-Insights'],
-      description: 'Practitioner networks conducting automated statutory license and disciplinary record verification.'
+      protocol: 'Provider-dependent',
+      activeModules: ['Professional verification reference'],
+      description: 'Marketplaces can explore provider-backed verification contracts that require trusted registry providers and human review.'
     },
     {
       id: 'healthcare_org',
       name: 'Healthcare Networks',
       protocol: 'Deployment-Defined',
-      activeModules: ['PAMHA-Core', 'PAMHA-Safety'],
+      activeModules: ['Knowledge and assessment foundations'],
       description: 'Hospitals evaluating non-diagnostic knowledge, assessment, and structured review boundaries.'
     }
   ];
@@ -57,40 +57,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         <div className="text-center max-w-4xl mx-auto space-y-6 mb-14">
           
           <div className="inline-flex items-center justify-center flex-wrap gap-2 text-xs font-mono font-medium text-indigo-400">
-            <span className="whitespace-nowrap">Enterprise Intelligence Infrastructure</span>
+            <span className="whitespace-nowrap">Platform-Neutral Mental-Health Technology</span>
             <span aria-hidden="true" className="text-slate-500">·</span>
-            <span className="whitespace-nowrap">Platform-Agnostic AI Layer</span>
+            <span className="whitespace-nowrap">Under Development</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-[1.1] text-balance">
-            Intelligence Infrastructure for the Mental Health Ecosystem.
+            Building the Intelligence Infrastructure for the Mental Health Ecosystem.
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto text-balance">
-            PAMHA provides platform-neutral mental-health intelligence and model infrastructure through governed APIs, enabling applications, healthcare organisations and digital wellness platforms to deliver more contextual, adaptive and intelligent experiences.
+            PAMHA is developing platform-neutral mental-health intelligence and model infrastructure designed to power the next generation of digital mental-health, healthcare and wellbeing applications.
           </p>
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
-              onClick={() => onNavigate('enterprise')}
+              onClick={() => onNavigate('contact')}
               className="w-full sm:w-auto px-6 py-3.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded-md transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 cursor-pointer group"
             >
-              <span>Get API Access</span>
+              <span>Join the Early Access Waitlist</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             <button
-              onClick={() => onNavigate('developers')}
+              onClick={() => onNavigate('technology')}
               className="w-full sm:w-auto px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Code2 className="w-4 h-4 text-indigo-400" />
-              <span>Explore the Platform</span>
+              <span>Explore the Technology</span>
             </button>
           </div>
 
           <div className="text-xs text-slate-400 pt-2 font-mono flex items-center justify-center gap-3 flex-wrap">
-            <span>Independent Infrastructure</span>
+            <span>Technology in Development</span>
             <span aria-hidden="true">·</span>
             <span>Tenant-Scoped Architecture</span>
             <span aria-hidden="true">·</span>
@@ -104,7 +104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           <div className="p-4 sm:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#090E1A]/80">
             <div>
               <div className="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">
-                System Topology Visualization
+                Architecture Under Development
               </div>
               <h2 className="text-base sm:text-lg font-semibold text-white">
                 One Intelligence Layer. Multiple Independent Applications.
@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
               <span className="text-slate-400 font-semibold">Repository Architecture</span>
               <span aria-hidden="true">/</span>
-              <span>Tenant Enclave V2.4</span>
+              <span>Reference Design</span>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <BrainCircuit className="w-4 h-4 text-indigo-400" />
-                    <span className="text-xs font-mono font-semibold text-white">PAMHA Intelligence Core</span>
+                    <span className="text-xs font-mono font-semibold text-white">PAMHA Platform Vision</span>
                   </div>
                   <span className="text-[11px] font-mono text-indigo-300">Modular Orchestration Engine</span>
                 </div>
@@ -187,20 +187,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 <div className="mt-4 p-4 rounded-lg bg-slate-900/80 border border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-white">Integration Profile</span>
-                    <span className="text-[11px] font-mono text-emerald-400">Platform Independent</span>
+                    <span className="text-[11px] font-mono text-amber-300">Development Context</span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     {currentPlatform.description}
                   </p>
                   <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                    <span>Tenant ID: isolated</span>
-                    <span>No UI Override Required</span>
+                    <span>Planned API boundary</span>
+                    <span>Host-controlled UX</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Ready to integrate your product?</span>
+                <span className="text-xs text-slate-400">Interested in early technical discussions?</span>
                 <button
                   onClick={() => onNavigate('developers')}
                   className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1 cursor-pointer"

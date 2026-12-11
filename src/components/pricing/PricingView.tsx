@@ -50,17 +50,20 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
           <div className="inline-flex items-center flex-wrap gap-2 text-xs font-mono font-medium text-indigo-400">
             <span>Commercial Architecture</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>Introductory API Pricing</span>
+            <span>Proposed Commercial Model</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight text-balance">
-            Metered intelligence infrastructure, built to scale.
+            An indicative commercial model for an infrastructure platform in development.
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Start in the sandbox with synthetic test data, integrate specialised mental-health endpoints via intelligence credits, and expand cleanly into longitudinal active-user tiers and dedicated enterprise infrastructure.
+            These proposed tiers illustrate how PAMHA may be priced after launch. The API, hosted sandbox, subscriptions, and billing are not generally available for purchase.
           </p>
+          <div className="p-4 rounded-lg bg-amber-950/30 border border-amber-700/40 text-sm text-amber-200 leading-relaxed">
+            Prices below are indicative planning figures only, subject to confirmation before launch. They are not an offer to purchase or a subscription to an operational API.
+          </div>
         </section>
 
-        {/* Four Launch Commercial Plans */}
+        {/* Indicative Proposed Commercial Plans */}
         <section className="mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {COMMERCIAL_PLANS.map((plan) => (
@@ -364,7 +367,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
 
                 {estimate.exceedsFreeAllowance && (
                   <p className="text-[11px] text-amber-300 leading-relaxed">
-                    Developer tier is capped at 2,000 synthetic/de-identified test credits monthly. Select Startup or higher for production volume.
+                    Proposed test-credit allowances and production tiers are planning assumptions only. No PAMHA subscription tier is currently available.
                   </p>
                 )}
               </div>
@@ -478,7 +481,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
                 PAMHA Commercial Architecture
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Designed as a pure metered intelligence infrastructure business—enabling partners to start small in the sandbox, scale across modular endpoints, and transition into enterprise infrastructure agreements.
+                The intended commercial model combines subscriptions, usage-based services, and enterprise agreements. These are future plans; PAMHA has no hosted sandbox, developer console, or billing service available today.
               </p>
             </div>
 
@@ -490,7 +493,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
                   <span className="text-sm font-semibold text-white">PAMHA Developer Platform</span>
                 </div>
                 <div className="text-xs font-mono text-slate-300">
-                  API keys · Documentation · Developer console · Billing · Usage analytics
+                  Planned: API access · Documentation · Developer console · Billing · Usage analytics
                 </div>
               </div>
 
@@ -523,7 +526,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
                 <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
                   <div className="text-xs font-mono text-emerald-400">Peptok</div>
                   <div className="text-xs text-slate-300 mt-1">
-                    First integration &amp; metered reference customer account
+                    Intended first reference integration; status to be confirmed
                   </div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800">
@@ -552,7 +555,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
                   Independent API accounting from day one
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Peptok integrates with PAMHA through the same multi-tenant API architecture exposed to third parties—recording real consumption against internal rate cards with documented development-stage discounts so infrastructure unit economics and gross margins are measured independently.
+                  PAMHA is intended to support a Peptok reference integration alongside third-party partners. This describes the planned commercial architecture, not a confirmed live customer account or metered deployment.
                 </p>
               </div>
 
@@ -562,10 +565,10 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
                   <span>Unit Economics &amp; Serving Costs</span>
                 </div>
                 <h3 className="text-base font-display font-bold text-white">
-                  Targeting 65–75% gross margin at scale
+                  Future unit economics target
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Final production rates are benchmarked against direct service costs across foundation-model inference and GPU serving, retrieval infrastructure, safety evaluation, database storage, API gateway monitoring, and third-party services.
+                  Proposed rates will need benchmarking against verified service costs, including any future foundation-model inference, retrieval, storage, hosting, and third-party services. These economics are not yet established.
                 </p>
               </div>
             </div>
