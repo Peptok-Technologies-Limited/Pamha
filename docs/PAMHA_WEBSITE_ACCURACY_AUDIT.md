@@ -20,8 +20,8 @@
 
 Public readiness is maintained in `src/data/capabilities.ts` and should be extended only with repository evidence. It uses four categories: existing technical foundation, implemented but provisional, under active development, and planned future capability. The full module table is rendered by `src/components/technology/TechnologyView.tsx` from `src/data/modules.ts`.
 
-For PAMHA-Memory, PAMHA-Safety, PAMHA-Adapt, and PAMHA-Converse, the table status describes the named product module. Its integration-interface cell may identify a related Core reference route, but explicitly distinguishes that route from the unimplemented product. In particular, Core's tested Risk Intelligence boundary consumes an external risk decision; it is not a PAMHA crisis detector or a standalone Safety product.
+For PAMHA-Memory, PAMHA-Safety, PAMHA-Adapt, and PAMHA-Converse, distinguish product availability from related reference implementations. The broader PAMHA-Adapt product is not deployed, but the Recommendations package contains a tested local four-pillar Adapt reference coordinator. Core's tested Risk Intelligence boundary consumes an external risk decision; it is not a PAMHA crisis detector or a standalone Safety product.
 
-PAMHA Recommendations is listed separately as an implemented-but-provisional, development-only reference subsystem covering four support pillars. Do not conflate it with PAMHA-Adapt, which remains an unimplemented product module; neither is a generally available hosted service.
+PAMHA Recommendations is an implemented-but-provisional, development-only reference subsystem covering four support pillars; it contains the local PAMHA-Adapt reference coordinator. Neither the reference subsystem nor the broader platform-wide Adapt product is a generally available hosted service.
 
 The matrix was re-audited against PAMHA Core on 2026-12-11. See [the dated matrix evidence and module-by-module findings](./PAMHA_CORE_TECHNICAL_AUDIT.md#full-module-status-matrix-re-audit--2026-12-11).

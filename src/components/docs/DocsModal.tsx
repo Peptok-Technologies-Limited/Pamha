@@ -27,15 +27,18 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   const sections = [
+    { id: 'core-status', title: 'Core Status & Availability', icon: AlertCircle },
+    { id: 'foundation-model', title: 'Foundation Model R&D', icon: Layers },
     { id: 'quickstart', title: 'Quickstart Guide', icon: Terminal },
     { id: 'authentication', title: 'Authentication & Security', icon: Key },
     { id: 'tenancy', title: 'Tenant Isolation', icon: Layers },
     { id: 'converse-api', title: 'Conversation Boundary', icon: BookOpen },
     { id: 'score-api', title: 'PAMHA-Score API', icon: BookOpen },
     { id: 'insights-api', title: 'PAMHA-Insights API', icon: BookOpen },
+    { id: 'recommendations-api', title: 'Recommendations & Adapt', icon: BookOpen },
     { id: 'safety-api', title: 'Risk and Safety Boundary', icon: ShieldCheck },
     { id: 'verify-api', title: 'PAMHA-Verify API', icon: BookOpen },
-    { id: 'webhooks', title: 'Webhooks & Alert Bus', icon: Webhook },
+    { id: 'webhooks', title: 'Escalation & Webhooks', icon: Webhook },
     { id: 'errors', title: 'Error Handling', icon: AlertCircle }
   ];
 
@@ -64,7 +67,7 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
                 PAMHA Developer Documentation
               </h2>
               <div className="text-xs font-mono text-slate-400">
-                Specification v1.4 · OpenAPI 3.1
+                API design preview · Local reference services
               </div>
             </div>
           </div>
@@ -118,15 +121,81 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
 
           {/* Docs Content Viewer */}
           <div className="md:col-span-8 p-6 sm:p-8 overflow-y-auto bg-[#0B1120] text-slate-300 space-y-6">
-            
+            {activeSection === 'core-status' && (
+              <div className="space-y-5 animate-in fade-in duration-150">
+                <div>
+                  <h3 className="text-xl font-display font-bold text-white mb-2">
+                    PAMHA-Core Status & Service Availability
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Core contains development infrastructure, local reference APIs, and provider integration boundaries. A route, SDK, catalog entry, or passing test does not mean a hosted service is available, production-ready, or clinically validated.
+                  </p>
+                </div>
+
+                <div className="grid gap-3">
+                  <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <h4 className="text-sm font-semibold text-white mb-1">Existing technical foundations</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      From-scratch Transformer architecture and training tooling, governed corpus-preparation workflows, model-registry and inference contracts, and versioned service APIs exist in the repository. No approved training corpus or trained PAMHA model release is established.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <h4 className="text-sm font-semibold text-white mb-1">Implemented but provisional</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Recommendations, including a tested local four-pillar PAMHA-Adapt coordinator, plus deterministic Score and Insights prototypes are development references. They are not hosted services or validated clinical capabilities.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <h4 className="text-sm font-semibold text-white mb-1">Integration boundaries and unimplemented products</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      Risk Intelligence consumes a current external assessment; it does not detect crises. The guarded Knowledge conversation route depends on host-provided generation, safety, consent, and routing. PAMHA-Memory, PAMHA-Safety, the broader platform-wide PAMHA-Adapt product, and PAMHA-Converse are not implemented as standalone products.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-xs text-amber-300 leading-relaxed">
+                  PAMHA has no generally available hosted API, public credentials, or runnable hosted sandbox. Integration examples describe contracts for a separately configured deployment.
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Core also contains draft commercial, subscription, usage, invoicing, and payment-event interfaces. No live pricing offer or payment service is established; provider configuration, tenant onboarding, and credential lifecycle remain outstanding.
+                </p>
+              </div>
+            )}
+
+            {activeSection === 'foundation-model' && (
+              <div className="space-y-5 animate-in fade-in duration-150">
+                <div>
+                  <h3 className="text-xl font-display font-bold text-white mb-2">
+                    From-Scratch Foundation-Model R&amp;D
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    PAMHA is developing its own foundation model from random initialization rather than presenting a fine-tuned third-party model as PAMHA. Conversation is one intended downstream capability, not the definition of the platform.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
+                  <h4 className="text-sm font-semibold text-white">What exists</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Core includes a decoder-only causal Transformer, tokenizer and corpus-governance tooling, generic training and evaluation mechanics, checkpoint management, and a synchronous inference reference API.
+                  </p>
+                </div>
+                <div className="p-4 rounded-lg bg-amber-950/30 border border-amber-800/60 space-y-2">
+                  <h4 className="text-sm font-semibold text-amber-200">What is not established</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    The repository does not establish an approved prepared training corpus, an approved trained tokenizer, trained PAMHA weights, or an independently evaluated model release. The <code>/v1/generations</code> route is an inference integration surface, not evidence that a PAMHA model has been trained or deployed.
+                  </p>
+                </div>
+              </div>
+            )}
+
             {activeSection === 'quickstart' && (
               <div className="space-y-6 animate-in fade-in duration-150">
                 <div>
                   <h3 className="text-xl font-display font-bold text-white mb-2">
-                    Quickstart: Integrate PAMHA in 5 Minutes
+                    Integration Preview: Calling a Configured Deployment
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    The core repository provides versioned HTTP contracts and WSGI composition adapters; it does not publish a hosted SDK or managed developer-key service. Use the provider-issued bearer-token contract below and validate it against the deployed service OpenAPI.
+                    Core provides versioned HTTP contracts and WSGI composition adapters, not a hosted quickstart service. The example below applies only after an operator deploys and configures the gateway, identity provider, and required services.
                   </p>
                 </div>
 
@@ -142,7 +211,7 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
                       onClick={() => handleCopy('oidc', 'Use a provider-issued bearer access token')}
                       className="absolute top-2.5 right-2.5 p-1 rounded bg-slate-800 text-slate-300 hover:text-white text-[11px] font-mono flex items-center gap-1 cursor-pointer"
                     >
-                      {copiedKey === 'npm' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      {copiedKey === 'oidc' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                     </button>
                   </div>
                 </div>
@@ -173,7 +242,7 @@ PAMHA does not currently provide a hosted public endpoint or issue API credentia
                     Authentication & API Credentials
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    PAMHA uses provider-issued OIDC bearer authentication. Tenant identity comes from the verified token principal; do not treat a body or header-supplied tenant identifier as identity.
+                    Protected Core services use an operator-configured authenticator and derive tenant identity from its verified principal. Core includes an AWS Cognito adapter and an extension boundary for other trusted providers; PAMHA does not issue public API credentials.
                   </p>
                 </div>
 
@@ -224,11 +293,11 @@ PAMHA does not currently provide a hosted public endpoint or issue API credentia
                   POST /v1/knowledge/conversations
                 </div>
                 <p className="text-xs text-slate-300">
-                  Conversation is an integration boundary. Generation, safety assessment, consent verification, and escalation routing require separately configured host services.
+                  This is a guarded, stateless text integration route in Knowledge, not a deployed PAMHA-Converse product. It requires caller-provided history plus configured host consent verification, an external generator and safety assessor, and a host-owned escalation route. It does not process audio or detect crises.
                 </p>
-                <pre className="p-3 bg-slate-950 rounded border border-slate-800 text-[11px] font-mono text-slate-300">
-{JSON.stringify(PAMHA_MODULES.find(m => m.id === 'converse')?.sampleResponse, null, 2)}
-                </pre>
+                <p className="text-xs text-amber-300">
+                  No generated-response example is shown because the response depends on separately configured providers; this route does not demonstrate a trained PAMHA model.
+                </p>
               </div>
             )}
 
@@ -241,9 +310,42 @@ PAMHA does not currently provide a hosted public endpoint or issue API credentia
                 <p className="text-xs text-slate-300">
                   Calculates provisional deterministic scores from explicitly authorized direct-report indicators. The result is not clinically validated.
                 </p>
-                <pre className="p-3 bg-slate-950 rounded border border-slate-800 text-[11px] font-mono text-slate-300">
-{JSON.stringify(PAMHA_MODULES.find(m => m.id === 'score')?.sampleResponse, null, 2)}
-                </pre>
+                <p className="text-xs text-slate-400">
+                  This API does not infer self-report values from raw text. Do not use prototype scores for diagnosis, eligibility, or other consequential decisions.
+                </p>
+              </div>
+            )}
+
+            {activeSection === 'insights-api' && (
+              <div className="space-y-4 animate-in fade-in duration-150">
+                <h3 className="text-xl font-display font-bold text-white">PAMHA-Insights API</h3>
+                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
+                  POST /v1/insights/generate
+                </div>
+                <p className="text-xs text-slate-300">
+                  The provisional reference engine creates descriptive reports from authorized structured observations and caller-supplied topic tags. It does not establish clinical conclusions or interpret raw journal text through the base route.
+                </p>
+                <p className="text-xs text-slate-300">
+                  Optional journal analysis requires separate consent and a configured, pinned external model provider. Reports are returned to the caller rather than persisted by Insights.
+                </p>
+              </div>
+            )}
+
+            {activeSection === 'recommendations-api' && (
+              <div className="space-y-4 animate-in fade-in duration-150">
+                <h3 className="text-xl font-display font-bold text-white">Recommendations &amp; PAMHA-Adapt Reference</h3>
+                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
+                  POST /v1/recommendations/generate
+                </div>
+                <p className="text-xs text-slate-300">
+                  Core contains a tested local reference coordinator spanning four independent pillars: Content, Coping Tools, Professional Help, and Support Groups. It aggregates authorized context, applies eligibility and Safety restrictions, ranks candidates heuristically, and supports preferences and feedback.
+                </p>
+                <p className="text-xs text-slate-300">
+                  Generation requires purpose-specific recommendation consent and a current affirmative decision from an injected Safety provider. Ranking is not a calibrated probability or evidence of clinical effectiveness; missing providers fail closed.
+                </p>
+                <p className="text-xs text-amber-300">
+                  This coordinator is a development reference, not a hosted or generally available service. The broader platform-wide PAMHA-Adapt product remains unimplemented; local SQLite, catalogs, and provider interfaces require deployment work and do not imply live integrations.
+                </p>
               </div>
             )}
 
@@ -269,11 +371,20 @@ PAMHA does not currently provide a hosted public endpoint or issue API credentia
                   POST /v1/verifications
                 </div>
                 <p className="text-xs text-slate-300">
-                  Routes provider-backed professional checks and returns reviewable statuses. It does not independently confirm legal qualification or provider availability.
+                  The reference API routes claims to configured verification providers and returns reviewable outcomes. A provider may be unavailable or unable to verify; no provider is bundled, and verification does not guarantee suitability or final professional approval.
                 </p>
-                <pre className="p-3 bg-slate-950 rounded border border-slate-800 text-[11px] font-mono text-slate-300">
-{JSON.stringify(PAMHA_MODULES.find(m => m.id === 'verify')?.sampleResponse, null, 2)}
-                </pre>
+              </div>
+            )}
+
+            {activeSection === 'webhooks' && (
+              <div className="space-y-4 animate-in fade-in duration-150">
+                <h3 className="text-xl font-display font-bold text-white">Escalation &amp; Event Delivery</h3>
+                <p className="text-xs text-slate-300">
+                  PAMHA-Core does not provide a hosted webhook bus or general alert-delivery service. Risk and recommendation integrations can call an injected host-owned escalation router when an external assessor directs escalation.
+                </p>
+                <p className="text-xs text-slate-300">
+                  A routing receipt is not confirmation that a person acknowledged or acted on an alert. The host organization remains responsible for jurisdiction-appropriate workflows, staffing, retries, monitoring, and incident response.
+                </p>
               </div>
             )}
 

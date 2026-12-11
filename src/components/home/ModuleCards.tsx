@@ -246,7 +246,7 @@ export const ModuleCards: React.FC<ModuleCardsProps> = ({ onNavigate, onExploreM
               {/* Sample Response Preview */}
               <div>
                 <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                  Illustrative Output Schema
+                  Synthetic Output Shape — Not a Live Result
                 </h4>
                 <pre className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-40">
                   {JSON.stringify(selectedModule.sampleResponse, null, 2)}

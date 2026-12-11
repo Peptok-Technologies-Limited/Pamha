@@ -49,6 +49,13 @@ export const CAPABILITY_READINESS: CapabilityReadiness[] = [
     evidence: 'pamha-core recommendations package; /v1/recommendations/*'
   },
   {
+    id: 'adapt',
+    name: 'PAMHA-Adapt reference coordinator',
+    status: 'Implemented but provisional',
+    publicNote: 'A local coordinator aggregates context, applies eligibility and Safety restrictions, ranks four-pillar candidates, and supports preferences and feedback. It is a development reference, not a deployed platform-wide product.',
+    evidence: 'pamha-core recommendations/intelligence/engine.py; POST /v1/recommendations/generate'
+  },
+  {
     id: 'reasoning',
     name: 'Contextual reasoning',
     status: 'Under active development',

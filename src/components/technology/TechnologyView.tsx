@@ -49,11 +49,15 @@ const recommendationsMatrixRow: ModuleStatusMatrixRow = {
 const moduleStatusRows: ModuleStatusMatrixRow[] = PAMHA_MODULES.flatMap((module) => {
   const row: ModuleStatusMatrixRow = {
     id: module.id,
-    name: module.name,
-    domainScope: module.tagline,
+    name: module.id === 'adapt' ? 'PAMHA-Adapt reference coordinator' : module.name,
+    domainScope: module.id === 'adapt'
+      ? 'Local four-pillar coordinator; the platform-wide product is not deployed'
+      : module.tagline,
     status: MODULE_READINESS[module.status],
     latencyStatus: module.technicalDetails.latencyTier,
-    integrationInterface: module.integrationMethod
+    integrationInterface: module.id === 'adapt'
+      ? 'POST /v1/recommendations/generate — local reference; consent and external Safety decision required'
+      : module.integrationMethod
   };
   return module.id === 'score' ? [row, recommendationsMatrixRow] : [row];
 });
@@ -287,7 +291,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
               Transparent status overview: existing technical foundation, implemented but provisional, under active development, or planned future capability.
             </p>
             <p className="text-xs text-slate-400 mt-2">
-              PAMHA Recommendations is a local four-pillar reference subsystem, not a hosted service. For planned products, adjacent reference routes do not mean the product module is available.
+              PAMHA-Adapt has a tested local reference coordinator within Recommendations; the platform-wide product is not deployed. Other planned products may have adjacent reference routes without having the product module implemented.
             </p>
           </div>
 

@@ -219,36 +219,49 @@ export const PAMHA_MODULES: PamhaModule[] = [
     id: 'adapt',
     name: 'PAMHA-Adapt',
     code: 'ADAPT-06',
-    tagline: 'Adapt Product Planned; Recommendations Are Separate',
-    description: 'PAMHA-Adapt is not implemented. The separate local Recommendations reference service does not provide platform-wide adaptation.',
-    status: 'Not Implemented',
+    tagline: 'Four-Pillar Reference Coordinator; Product Not Deployed',
+    description: 'The Recommendations package contains a local PAMHA-Adapt reference coordinator for context aggregation, eligibility and Safety gates, heuristic ranking, preferences, and feedback. It is development-only; no production Adapt product is deployed.',
+    status: 'Reference Available',
     category: 'context',
     capabilities: [
-      'Dynamic cognitive load adaptation (simplified guidance during fatigue)',
-      'Configurable tone parameters: Reflective, Solution-Oriented, Socratic, Supportive',
-      'Cultural and demographic conversational tailoring',
-      'Modality adaptation (micro-prompts vs reflective long-form dialogue)',
-      'A/B testing integration for platform engagement optimization'
+      'Coordinates candidate services across four recommendation pillars',
+      'Aggregates authorized context and applies eligibility constraints',
+      'Requires a current external Safety decision and purpose-specific consent',
+      'Uses explainable heuristic ranking; scores are not calibrated probabilities',
+      'Supports consented preferences and feedback in a local reference implementation'
     ],
-    integrationMethod: 'No PAMHA-Adapt API; Recommendations routes are a separate reference service',
-    apiEndpointExample: 'NOT_IMPLEMENTED',
+    integrationMethod: 'POST /v1/recommendations/generate — local coordinator; current consent and Safety decision required',
+    apiEndpointExample: 'POST /v1/recommendations/generate',
     sampleRequest: {
-      tenant_id: 'tenant_wellness_77',
-      user_state_hint: {
-        current_energy: 'low',
-        cognitive_overload_indicator: true
-      },
-      intended_communication_goal: 'daily_reflection'
+      request: {
+        subject_ref: 'synthetic-subject',
+        consent_ref: 'synthetic-recommendation-consent',
+        facts: [
+          {
+            fact_id: 'synthetic-need',
+            key: 'need',
+            values: ['stress'],
+            source_module: 'user',
+            classification: 'direct_report',
+            source_ref: 'synthetic-user-input',
+            observed_at: '2026-12-11T00:00:00+00:00',
+            consent_ref: 'synthetic-recommendation-consent'
+          }
+        ],
+        focus_pillars: ['REC-001', 'REC-002', 'REC-003', 'REC-004'],
+        limit: 3
+      }
     },
     sampleResponse: {
-      calibrated_prompt_modifier: {
-        tone: 'gentle_concise',
-        max_sentence_length: 14,
-        question_density: 1,
-        empathy_pacing: 'slow'
-      },
-      recommended_interaction_duration_minutes: 5,
-      calibration_id: 'adp_3321'
+      decision_id: 'synthetic-decision',
+      status: 'no_eligible_recommendations',
+      policy_version: 'synthetic-policy-version',
+      generated_at: '2026-12-11T00:00:00+00:00',
+      recommendations: [],
+      safety_directive: { action: 'allow' },
+      unavailable_context_sources: [],
+      unavailable_pillars: [],
+      skipped: []
     },
     technicalDetails: {
       latencyTier: 'Not established',
@@ -384,7 +397,7 @@ export const ARCHITECTURE_LAYERS = [
       { name: 'PAMHA-Score', type: 'Scoring Engine', description: 'Longitudinal, explainable mental wellbeing measurement.', status: 'Reference Available' as const },
       { name: 'PAMHA-Memory', type: 'Context Continuity', description: 'Longitudinal state is a reference boundary; the product module is not implemented.', status: 'Not Implemented' as const },
       { name: 'PAMHA-Safety', type: 'Guardrail System', description: 'Provider-gated risk and host escalation boundaries.', status: 'Not Implemented' as const },
-      { name: 'PAMHA-Adapt', type: 'Personalisation Engine', description: 'No platform-wide adaptation product is implemented.', status: 'Not Implemented' as const },
+      { name: 'PAMHA-Adapt', type: 'Personalisation Engine', description: 'A local four-pillar coordination reference exists; no production Adapt product is deployed.', status: 'Reference Available' as const },
       { name: 'PAMHA-Converse', type: 'Dialogue Engine', description: 'Conversation adapter requiring external generation and safety providers.', status: 'Not Implemented' as const },
       { name: 'PAMHA-Verify', type: 'Credential Verifier', description: 'Provider-backed professional registration verification.', status: 'Reference Available' as const }
     ]
