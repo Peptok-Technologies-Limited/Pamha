@@ -1,0 +1,6 @@
+{
+  "name": "PAMHA | Peptok Adaptive Mental Health AI",
+  "description": "Official corporate website for PAMHA — proprietary, platform-agnostic Mental Health Backend Intelligence Layer developed by Peptok Technologies Limited.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
