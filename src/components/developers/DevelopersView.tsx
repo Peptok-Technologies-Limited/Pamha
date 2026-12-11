@@ -133,6 +133,22 @@ print("Data:", response.data)`;
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
             Connect to PAMHA via platform-native SDKs, REST endpoints, and WebSocket channels. Built for developer productivity with structured OpenAPI schemas and strict backward compatibility.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => onNavigate('pricing')}
+              className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-md transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>View API Pricing &amp; Credit Plans</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={onOpenDocs}
+              className="px-4 py-2 text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-md transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Browse API Reference</span>
+            </button>
+          </div>
         </div>
 
         {/* 4 Core Integration Principles Grid */}

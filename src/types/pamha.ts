@@ -4,6 +4,7 @@ export type PageId =
   | 'technology' 
   | 'solutions' 
   | 'developers' 
+  | 'pricing'
   | 'enterprise' 
   | 'investors'
   | 'about' 

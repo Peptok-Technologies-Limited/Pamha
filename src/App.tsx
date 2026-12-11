@@ -19,6 +19,7 @@ import { PlatformView } from './components/platform/PlatformView';
 import { TechnologyView } from './components/technology/TechnologyView';
 import { SolutionsView } from './components/solutions/SolutionsView';
 import { DevelopersView } from './components/developers/DevelopersView';
+import { PricingView } from './components/pricing/PricingView';
 import { EnterpriseView } from './components/enterprise/EnterpriseView';
 import { InvestorsView } from './components/investors/InvestorsView';
 import { AboutView } from './components/about/AboutView';
@@ -28,7 +29,7 @@ import { DocsModal } from './components/docs/DocsModal';
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => {
     const hash = window.location.hash.replace('#', '') as PageId;
-    const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'investors', 'about', 'contact'];
+    const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'pricing', 'enterprise', 'investors', 'about', 'contact'];
     return validPages.includes(hash) ? hash : 'home';
   });
 
@@ -39,7 +40,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'enterprise', 'investors', 'about', 'contact'];
+      const validPages: PageId[] = ['home', 'platform', 'technology', 'solutions', 'developers', 'pricing', 'enterprise', 'investors', 'about', 'contact'];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
       }
@@ -106,6 +107,10 @@ export default function App() {
             initialModuleId={activeSandboxModule}
             onOpenDocs={() => setIsDocsOpen(true)}
           />
+        )}
+
+        {currentPage === 'pricing' && (
+          <PricingView onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'enterprise' && (

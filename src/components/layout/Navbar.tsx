@@ -17,6 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
     { id: 'technology', label: 'Technology' },
     { id: 'solutions', label: 'Solutions' },
     { id: 'developers', label: 'Developers' },
+    { id: 'pricing', label: 'Pricing' },
     { id: 'enterprise', label: 'Enterprise' },
     { id: 'investors', label: 'Investors' },
     { id: 'about', label: 'About' },
@@ -30,19 +31,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenD
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#070B14]/90 backdrop-blur-md border-b border-slate-800/80 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         
         {/* Zone 1: Single brand wordmark element */}
         <button
           onClick={() => handleNavClick('home')}
-          className="flex items-center gap-2.5 hover:opacity-95 transition-opacity text-left cursor-pointer focus-visible:outline-none"
+          className="flex items-center gap-2.5 hover:opacity-95 transition-opacity text-left cursor-pointer focus-visible:outline-none shrink-0"
           aria-label="PAMHA Homepage"
         >
           <Logo size="md" />
         </button>
 
         {/* Zone 2: Concise single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300">
           {navItems.map((item) => {
             const isActive = currentPage === item.id;
             return (
