@@ -84,7 +84,7 @@ test('validateInvestorEnquiry validates required investor fields accurately', ()
 test('filterModulesByCategory correctly filters operational and development modules', () => {
   const operational = filterModulesByCategory(PAMHA_MODULES, 'operational');
   assert.ok(operational.length > 0);
-  assert.ok(operational.every(m => m.status === 'Operational' || m.status === 'Reference Available'));
+  assert.ok(operational.every(m => m.status === 'Reference Available'));
 
   const inDev = filterModulesByCategory(PAMHA_MODULES, 'in_development');
   assert.ok(inDev.length > 0);

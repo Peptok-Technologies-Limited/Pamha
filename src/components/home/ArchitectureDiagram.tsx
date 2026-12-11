@@ -45,7 +45,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({ onNavi
             Built to integrate. Designed to scale.
           </h2>
           <p className="mt-4 text-base text-slate-300 leading-relaxed text-balance">
-            Explore the four structural layers that separate client user experience, cryptographic integration, core intelligence reasoning, and verified outcomes.
+            PAMHA separates host applications, authenticated service contracts, bounded intelligence adapters, and data-governance boundaries. The diagram describes intended architecture rather than a live production deployment.
           </p>
         </div>
 
@@ -106,7 +106,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({ onNavi
                 <span>TENANT BOUNDARY ASSURANCE</span>
               </div>
               <p className="text-slate-400 leading-relaxed font-sans">
-                Each layer enforces cryptographic tenant isolation. No data crosses customer boundaries, and memory vector spaces are independently keyed.
+                Tenant identity and scoped operations depend on the deployed authenticator and persistence controls. The repository does not itself guarantee production isolation.
               </p>
             </div>
           </div>
@@ -166,7 +166,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({ onNavi
             <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 text-slate-400 font-mono">
                 <Server className="w-3.5 h-3.5 text-indigo-400" />
-                <span>Stateless Execution Available</span>
+                <span>Reference and Provider-Gated Services</span>
               </div>
               <button
                 onClick={() => onNavigate('platform')}

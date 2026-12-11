@@ -60,7 +60,6 @@ export const EnterpriseView: React.FC<EnterpriseViewProps> = ({ onNavigate }) =>
     'Standard Multi-Tenant Cloud API',
     'Dedicated Private VPC (AWS / GCP / Azure)',
     'On-Premise Isolated Healthcare Enclave',
-    'High-Throughput Streaming WebSockets',
     'Contractual privacy and deployment review'
   ];
 

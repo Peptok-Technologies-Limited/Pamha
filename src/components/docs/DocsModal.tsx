@@ -30,10 +30,10 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
     { id: 'quickstart', title: 'Quickstart Guide', icon: Terminal },
     { id: 'authentication', title: 'Authentication & Security', icon: Key },
     { id: 'tenancy', title: 'Tenant Isolation', icon: Layers },
-    { id: 'converse-api', title: 'PAMHA-Converse API', icon: BookOpen },
+    { id: 'converse-api', title: 'Conversation Boundary', icon: BookOpen },
     { id: 'score-api', title: 'PAMHA-Score API', icon: BookOpen },
     { id: 'insights-api', title: 'PAMHA-Insights API', icon: BookOpen },
-    { id: 'safety-api', title: 'PAMHA-Safety API', icon: ShieldCheck },
+    { id: 'safety-api', title: 'Risk and Safety Boundary', icon: ShieldCheck },
     { id: 'verify-api', title: 'PAMHA-Verify API', icon: BookOpen },
     { id: 'webhooks', title: 'Webhooks & Alert Bus', icon: Webhook },
     { id: 'errors', title: 'Error Handling', icon: AlertCircle }
@@ -132,14 +132,14 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
 
                 <div className="space-y-2">
                   <div className="text-xs font-mono font-semibold text-slate-200">
-                    Step 1: Install the SDK
+                    Step 1: Obtain a provider-issued access token
                   </div>
                   <div className="relative">
                     <pre className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-emerald-400">
-                      npm install @peptok/pamha-sdk
+                      Use a token issued by the deployment's trusted OIDC provider.
                     </pre>
                     <button
-                      onClick={() => handleCopy('npm', 'npm install @peptok/pamha-sdk')}
+                      onClick={() => handleCopy('oidc', 'Use a provider-issued bearer access token')}
                       className="absolute top-2.5 right-2.5 p-1 rounded bg-slate-800 text-slate-300 hover:text-white text-[11px] font-mono flex items-center gap-1 cursor-pointer"
                     >
                       {copiedKey === 'npm' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -149,25 +149,13 @@ export const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
 
                 <div className="space-y-2">
                   <div className="text-xs font-mono font-semibold text-slate-200">
-                    Step 2: Initialize Client & Execute Dialogue Call
+                    Step 2: Call a deployed discovery or service route
                   </div>
                   <div className="relative">
                     <pre className="p-4 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">
-{`import { PamhaClient } from '@peptok/pamha-sdk';
-
-const pamha = new PamhaClient({
-  apiKey: process.env.PAMHA_API_KEY,
-  tenantId: 'your_org_tenant_id'
-});
-
-// Stream or await multi-turn dialogue with continuous safety intercept
-const response = await pamha.converse.create({
-  sessionId: 'sess_123',
-  messages: [{ role: 'user', content: 'I am overwhelmed by deadlines.' }],
-  orientation: 'cbt_reflective'
-});
-
-console.log(response.content);`}
+{`curl https://api.example.org/v1/capabilities \\
+  -H "Authorization: Bearer $PAMHA_ACCESS_TOKEN" \\
+  -H "X-PAMHA-API-Version: v1"`}
                     </pre>
                   </div>
                 </div>
@@ -193,7 +181,7 @@ console.log(response.content);`}
                 </div>
 
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Never commit API keys into frontend repositories. Client mobile applications should authenticate through your backend server, or utilize short-lived ephemeral session grants issued via the PAMHA Session Broker.
+                  Never commit access tokens into frontend repositories. Client applications must authenticate through a backend or a separately deployed, trusted session mechanism.
                 </p>
               </div>
             )}
@@ -205,14 +193,14 @@ console.log(response.content);`}
                     Tenant Architecture & Isolation
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Each organization provisioned on PAMHA receives a dedicated cryptographic partition. This guarantees that:
+                    Tenant-scoped operations derive identity from the verified principal. Deployment controls must enforce:
                   </p>
                 </div>
 
                 <ul className="space-y-2 text-xs text-slate-300">
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-400 font-mono">•</span>
-                    <span>No conversational embeddings or qualitative reflections are shared between tenants.</span>
+                    <span>Tenant-scoped queries, storage, consent, and deletion policies.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-emerald-400 font-mono">•</span>
@@ -228,9 +216,9 @@ console.log(response.content);`}
 
             {activeSection === 'converse-api' && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h3 className="text-xl font-display font-bold text-white">PAMHA-Converse API</h3>
+                <h3 className="text-xl font-display font-bold text-white">Conversation Boundary</h3>
                 <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
-                  POST /v1/converse/messages
+                  POST /v1/knowledge/conversations
                 </div>
                 <p className="text-xs text-slate-300">
                   Conversation is an integration boundary. Generation, safety assessment, consent verification, and escalation routing require separately configured host services.
@@ -245,10 +233,10 @@ console.log(response.content);`}
               <div className="space-y-4 animate-in fade-in duration-150">
                 <h3 className="text-xl font-display font-bold text-white">PAMHA-Score API</h3>
                 <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
-                  POST /v1/score/calculate
+                  POST /v1/scores/calculate
                 </div>
                 <p className="text-xs text-slate-300">
-                  Calculates longitudinal mental-wellbeing scores across 4 key dimensions: Resilience, Affective Balance, Energy, and Cognitive Clarity.
+                  Calculates provisional deterministic scores from explicitly authorized direct-report indicators. The result is not clinically validated.
                 </p>
                 <pre className="p-3 bg-slate-950 rounded border border-slate-800 text-[11px] font-mono text-slate-300">
 {JSON.stringify(PAMHA_MODULES.find(m => m.id === 'score')?.sampleResponse, null, 2)}
@@ -258,9 +246,9 @@ console.log(response.content);`}
 
             {activeSection === 'safety-api' && (
               <div className="space-y-4 animate-in fade-in duration-150">
-                <h3 className="text-xl font-display font-bold text-white">PAMHA-Safety API</h3>
+                <h3 className="text-xl font-display font-bold text-white">Risk and Safety Boundary</h3>
                 <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
-                  POST /v1/safety/evaluate
+                  POST /v1/engines/risk_intelligence/assessments
                 </div>
                 <p className="text-xs text-slate-300">
                   External safety decisions gate risk routes. PAMHA does not ship a standalone crisis detector or infer emergency outcomes.
@@ -275,10 +263,10 @@ console.log(response.content);`}
               <div className="space-y-4 animate-in fade-in duration-150">
                 <h3 className="text-xl font-display font-bold text-white">PAMHA-Verify API</h3>
                 <div className="p-3 bg-slate-950 rounded-lg border border-slate-800 text-xs font-mono text-emerald-400">
-                  POST /v1/verify/credential
+                  POST /v1/verifications
                 </div>
                 <p className="text-xs text-slate-300">
-                  Queries national statutory medical and counseling registries (GMC, HCPC, BACP, state boards) to verify license validity and good standing.
+                  Routes provider-backed professional checks and returns reviewable statuses. It does not independently confirm legal qualification or provider availability.
                 </p>
                 <pre className="p-3 bg-slate-950 rounded border border-slate-800 text-[11px] font-mono text-slate-300">
 {JSON.stringify(PAMHA_MODULES.find(m => m.id === 'verify')?.sampleResponse, null, 2)}
@@ -290,14 +278,14 @@ console.log(response.content);`}
               <div className="space-y-4 animate-in fade-in duration-150">
                 <h3 className="text-xl font-display font-bold text-white">Standardized Error Handling</h3>
                 <p className="text-xs text-slate-300">
-                  All PAMHA API endpoints return RFC-7807 compliant Problem Details JSON objects.
+                  Discovery routes use the gateway error envelope. Legacy and downstream routes preserve their own contracts; use the configured per-service OpenAPI and test deployed errors.
                 </p>
                 <div className="p-3 rounded bg-slate-950 border border-slate-800 text-[11px] font-mono space-y-1">
-                  <div>400: <span className="text-slate-200">Bad Request (Invalid payload schema)</span></div>
-                  <div>401: <span className="text-slate-200">Unauthorized (Invalid API key or expired token)</span></div>
-                  <div>403: <span className="text-slate-200">Forbidden (Tenant scope mismatch or consent missing)</span></div>
-                  <div>429: <span className="text-slate-200">Too Many Requests (Rate limit exceeded)</span></div>
-                  <div>503: <span className="text-slate-200">Service Unavailable (Enclave failover active)</span></div>
+                  <div>400: <span className="text-slate-200">Invalid contract or request fields</span></div>
+                  <div>401: <span className="text-slate-200">Invalid or unavailable bearer authentication</span></div>
+                  <div>403: <span className="text-slate-200">Tenant, scope, consent, or role denied</span></div>
+                  <div>404: <span className="text-slate-200">Route or resource not found</span></div>
+                  <div>503: <span className="text-slate-200">Required provider, model, or consent service unavailable</span></div>
                 </div>
               </div>
             )}

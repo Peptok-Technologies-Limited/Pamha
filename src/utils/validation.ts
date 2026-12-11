@@ -127,7 +127,7 @@ export function filterModulesByCategory(
   category: 'all' | 'operational' | 'in_development' | 'governance' | 'intelligence'
 ): PamhaModule[] {
   if (category === 'all') return modules;
-  if (category === 'operational') return modules.filter(m => m.status === 'Operational' || m.status === 'Reference Available');
+  if (category === 'operational') return modules.filter(m => m.status === 'Reference Available');
   if (category === 'in_development') return modules.filter(m => m.status === 'In Development');
   if (category === 'governance') return modules.filter(m => m.category === 'governance');
   if (category === 'intelligence') return modules.filter(m => m.category === 'intelligence' || m.category === 'core');

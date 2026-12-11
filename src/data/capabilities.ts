@@ -1,8 +1,9 @@
 export type ReadinessStatus =
   | 'Reference available'
-  | 'Partially operational'
+  | 'Partially implemented'
   | 'Architectural boundary'
   | 'In development'
+  | 'Not implemented'
   | 'Planned';
 
 export interface CapabilityReadiness {
@@ -73,15 +74,15 @@ export const CAPABILITY_READINESS: CapabilityReadiness[] = [
   {
     id: 'converse',
     name: 'Conversational Intelligence',
-    status: 'In development',
-    publicNote: 'Conversation remains an integration boundary requiring generation, safety, consent, and host routing services.',
+    status: 'Not implemented',
+    publicNote: 'PAMHA-Converse is not implemented. The Knowledge conversation route is a guarded integration reference requiring generation, safety, consent, and host routing.',
     evidence: 'pamha-core knowledge conversation adapter'
   },
   {
     id: 'memory',
     name: 'Contextual memory',
-    status: 'In development',
-    publicNote: 'Tenant-scoped state patterns exist; production storage, consent propagation, and deletion controls require deployment work.',
+    status: 'Not implemented',
+    publicNote: 'PAMHA-Memory is not implemented. Separate longitudinal state and history interfaces remain experimental or reference implementations.',
     evidence: 'pamha-core longitudinal state model'
   },
   {

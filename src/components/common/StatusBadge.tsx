@@ -8,10 +8,18 @@ interface StatusBadgeProps {
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = '' }) => {
   // Rendering clean, unboxed metadata adhering to anti-pill guidelines
-  if (status === 'Operational' || status === 'Active') {
+  if (status === 'Reference Available') {
+    return (
+      <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-cyan-300 tracking-tight ${className}`}>
+        <span>Reference Available</span>
+      </span>
+    );
+  }
+
+  if (status === 'Active') {
     return (
       <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-400 tracking-tight ${className}`}>
-        <span>Operational</span>
+        <span>Configured</span>
       </span>
     );
   }
@@ -24,10 +32,26 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className = ''
     );
   }
 
-  if (status === 'Reference Available') {
+  if (status === 'Partially Implemented') {
     return (
-      <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-cyan-300 tracking-tight ${className}`}>
-        <span>Reference Available</span>
+      <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-sky-300 tracking-tight ${className}`}>
+        <span>Partially Implemented</span>
+      </span>
+    );
+  }
+
+  if (status === 'Architectural Boundary') {
+    return (
+      <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-violet-300 tracking-tight ${className}`}>
+        <span>Architectural Boundary</span>
+      </span>
+    );
+  }
+
+  if (status === 'Not Implemented') {
+    return (
+      <span className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-400 tracking-tight ${className}`}>
+        <span>Not Implemented</span>
       </span>
     );
   }

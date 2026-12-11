@@ -173,7 +173,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onNavigate }) => {
               Introductory Pricing &amp; Staged Service Rollout
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              These figures represent proposed introductory rates for testing commercial demand and are subject to endpoint serving-cost benchmarking prior to general availability. Because PAMHA’s proprietary foundation model is still in training, the developer platform launches first with operational reference services—introducing token-billed model generation once proprietary weights are deployed and inference economics are verified.
+              These figures are proposed commercial values, not published or purchase-ready plans. The core commercial API keeps draft, approval, publication, subscriptions, credits, MAU, and payment events separate. A deployment must configure payment, tenant, key, invoice, and tax infrastructure before billing is live.
             </p>
           </div>
           <button

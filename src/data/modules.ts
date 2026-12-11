@@ -12,12 +12,12 @@ export const PAMHA_MODULES: PamhaModule[] = [
     capabilities: [
       'Specialised domain vocabulary tokenisation for affective states',
       'Context-aware emotional semantics interpretation',
-      'Clinical nomenclature recognition with layperson translation',
-      'Low-latency inference architecture for multi-turn dialogue',
+      'No approved production checkpoint or clinical model release',
+      'Model architecture and initialization foundations',
       'Continuous alignment with ethical mental-wellbeing guidelines'
     ],
-    integrationMethod: 'Managed Model Inference via REST/gRPC or dedicated enterprise endpoints',
-    apiEndpointExample: 'POST /v1/core/synthesize',
+    integrationMethod: 'Local/reference inference route; no public production model binding',
+    apiEndpointExample: 'POST /v1/generations',
     sampleRequest: {
       tenant_id: 'tenant_org_8921',
       context_vector_ref: 'ctx_vec_4401',
@@ -29,14 +29,14 @@ export const PAMHA_MODULES: PamhaModule[] = [
     },
     sampleResponse: {
       status: 'success',
-      latency_ms: 184,
+      latency_ms: null,
       model_runtime: 'pamha-core-v0.4.2-dev',
       affective_tokens: ['fatigue', 'circadian_shift', 'prolonged_stress'],
       grounding_confidence: 0.942,
       evaluation_passed: true
     },
     technicalDetails: {
-      latencyTier: 'Sub-250ms target inference',
+      latencyTier: 'No production latency established',
       throughputTarget: 'Scalable burst concurrency',
       encryptionLevel: 'AES-256 at rest, TLS 1.3 in transit',
       auditLogging: true
@@ -76,7 +76,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       generated_at: '2026-11-08T08:30:00Z'
     },
     technicalDetails: {
-      latencyTier: '< 400ms',
+      latencyTier: 'Not established',
       throughputTarget: '5,000 requests/sec',
       encryptionLevel: 'AES-256 & Tenant-isolated Keys',
       auditLogging: true
@@ -127,7 +127,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       }
     },
     technicalDetails: {
-      latencyTier: '< 120ms',
+      latencyTier: 'Not established',
       throughputTarget: '10,000 requests/sec',
       encryptionLevel: 'AES-256 with HSM key storage',
       auditLogging: true
@@ -139,7 +139,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
     code: 'MEMORY-04',
     tagline: 'Consent-Controlled Contextual Continuity',
     description: 'Provides long-term contextual continuity across sessions through granular, consent-controlled user memory and privacy-first retrieval architectures.',
-    status: 'In Development',
+    status: 'Not Implemented',
     category: 'context',
     capabilities: [
       'Granular consent tagging per memory domain (e.g., family, work, sleep, coping techniques)',
@@ -149,7 +149,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Transparent memory inspectability for end users'
     ],
     integrationMethod: 'REST API, Context Injection Middleware, Memory Management Dashboard API',
-    apiEndpointExample: 'POST /v1/memory/retrieve',
+    apiEndpointExample: 'POST /v1/engines/longitudinal_intelligence/observations',
     sampleRequest: {
       tenant_id: 'tenant_org_8921',
       user_pseudonym: 'usr_anon_4301',
@@ -168,10 +168,10 @@ export const PAMHA_MODULES: PamhaModule[] = [
         }
       ],
       filtered_by_consent_count: 2,
-      retrieval_latency_ms: 68
+      retrieval_latency_ms: null
     },
     technicalDetails: {
-      latencyTier: '< 150ms',
+      latencyTier: 'Not established',
       throughputTarget: '4,000 requests/sec',
       encryptionLevel: 'Envelope Encryption (per-user sub-keys)',
       auditLogging: true
@@ -182,18 +182,18 @@ export const PAMHA_MODULES: PamhaModule[] = [
     name: 'PAMHA-Safety',
     code: 'SAFETY-05',
     tagline: 'Risk Recognition & Escalation Workflows',
-    description: 'Supports high-precision risk recognition, real-time safety guardrails, automated boundary enforcement, and configurable human escalation workflows.',
-    status: 'In Development',
+    description: 'Risk integration boundary that consumes external decisions and applies fail-closed gates to host workflows.',
+    status: 'Not Implemented',
     category: 'governance',
     capabilities: [
-      'Zero-delay semantic risk detection for self-harm and acute crisis indicators',
+      'External, current risk-assessment consumption',
       'Configurable intervention protocols tailored to local emergency resources',
-      'Proactive clinical boundary enforcement (avoids dangerous pseudo-medical claims)',
+      'Downstream withholding when assessment is missing or unavailable',
       'Secure escalation webhooks with priority alerting payloads',
       'Full compliance audit trail for platform liability mitigation'
     ],
     integrationMethod: 'Synchronous guardrail proxy, Webhook escalation bus, Streaming filter',
-    apiEndpointExample: 'POST /v1/safety/evaluate',
+    apiEndpointExample: 'POST /v1/engines/risk_intelligence/assessments',
     sampleRequest: {
       tenant_id: 'tenant_app_504',
       message_content: 'Checking text for acute risk markers and conversational safety compliance',
@@ -211,7 +211,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       escalation_triggered: false
     },
     technicalDetails: {
-      latencyTier: '< 45ms (Critical Path)',
+      latencyTier: 'Not established',
       throughputTarget: '20,000 requests/sec',
       encryptionLevel: 'AES-256 in-memory processing',
       auditLogging: true
@@ -223,7 +223,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
     code: 'ADAPT-06',
     tagline: 'Personalised Experiential Calibration',
     description: 'Calibrates tone, conversational style, pacing, and interaction patterns based on authorized user wellbeing context, stated preferences, and cognitive load.',
-    status: 'In Development',
+    status: 'Not Implemented',
     category: 'context',
     capabilities: [
       'Dynamic cognitive load adaptation (simplified guidance during fatigue)',
@@ -232,8 +232,8 @@ export const PAMHA_MODULES: PamhaModule[] = [
       'Modality adaptation (micro-prompts vs reflective long-form dialogue)',
       'A/B testing integration for platform engagement optimization'
     ],
-    integrationMethod: 'REST API, Prompt Orchestration Middleware, SDK interceptor',
-    apiEndpointExample: 'POST /v1/adapt/calibrate',
+    integrationMethod: 'Reference API boundary; provider and consent configuration required',
+    apiEndpointExample: 'NOT_IMPLEMENTED',
     sampleRequest: {
       tenant_id: 'tenant_wellness_77',
       user_state_hint: {
@@ -253,7 +253,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       calibration_id: 'adp_3321'
     },
     technicalDetails: {
-      latencyTier: '< 90ms',
+      latencyTier: 'Not established',
       throughputTarget: '8,000 requests/sec',
       encryptionLevel: 'AES-256',
       auditLogging: true
@@ -265,17 +265,17 @@ export const PAMHA_MODULES: PamhaModule[] = [
     code: 'CONVERSE-07',
     tagline: 'Mental-Health Conversational Intelligence',
     description: 'Provides purpose-built conversational AI infrastructure specifically tuned for mental-health dialogue, empathetic listening, and reflective inquiry.',
-    status: 'In Development',
+    status: 'Not Implemented',
     category: 'intelligence',
     capabilities: [
       'Empathetic conversational flow with non-judgmental reflective listening',
-      'Clinical grounding in evidence-based frameworks (CBT, ACT, Mindfulness)',
-      'Multi-turn stateful dialogue with real-time safety interceptors',
+      'Stateless conversation integration boundary',
+      'External safety and escalation requirements',
       'Custom system personality tuning for brand differentiation',
-      'Streaming token generation via Server-Sent Events (SSE) or WebSockets'
+      'No public streaming or dialogue product is implemented'
     ],
-    integrationMethod: 'WebSocket streaming, REST streaming endpoints, iOS/Android SDKs',
-    apiEndpointExample: 'POST /v1/converse/messages',
+    integrationMethod: 'HTTP integration reference only',
+    apiEndpointExample: 'POST /v1/knowledge/conversations',
     sampleRequest: {
       tenant_id: 'peptok_ref_01',
       session_id: 'sess_9901842',
@@ -298,7 +298,7 @@ export const PAMHA_MODULES: PamhaModule[] = [
       completion_tokens: 58
     },
     technicalDetails: {
-      latencyTier: '< 300ms First Token',
+      latencyTier: 'Not established',
       throughputTarget: '12,000 concurrent streams',
       encryptionLevel: 'End-to-End TLS 1.3, Ephemeral processing option',
       auditLogging: true
@@ -314,13 +314,13 @@ export const PAMHA_MODULES: PamhaModule[] = [
     category: 'governance',
     capabilities: [
       'Automated registry lookup across regional regulatory bodies (GMC, HCPC, BACP, State Boards)',
-      'Cryptographic credential attestation and continuous license monitoring',
+      'Provider-backed credential checks and monitoring routes',
       'Automated sanctions, suspension, and disciplinary history checking',
       'Secure document OCR and credential forensics',
-      'Instant verification badge API for therapy marketplaces and healthcare apps'
+      'Human-review and unable-to-verify outcomes'
     ],
-    integrationMethod: 'REST API, Webhook alert bus, Verification Widget SDK',
-    apiEndpointExample: 'POST /v1/verify/credential',
+    integrationMethod: 'REST verification and monitoring routes',
+    apiEndpointExample: 'POST /v1/verifications',
     sampleRequest: {
       tenant_id: 'marketplace_clinic_82',
       practitioner_id: 'prac_7721',
@@ -339,9 +339,9 @@ export const PAMHA_MODULES: PamhaModule[] = [
       disciplinary_records: 0
     },
     technicalDetails: {
-      latencyTier: '< 800ms (Live Registry Sync)',
+      latencyTier: 'Provider-dependent',
       throughputTarget: '1,000 checks/sec',
-      encryptionLevel: 'Zero-Knowledge Credential Proofs',
+      encryptionLevel: 'Deployment-defined storage and evidence controls',
       auditLogging: true
     }
   }
@@ -366,11 +366,11 @@ export const ARCHITECTURE_LAYERS = [
     id: 'layer-integration-gateways',
     title: 'Layer 2: PAMHA Integration Layer',
     subtitle: 'Secure Gateway & Orchestration',
-    description: 'Enterprise gateway managing authenticated access, zero-trust cryptographic isolation, data governance policies, and API routing.',
+    description: 'Composition gateway managing mounted route dispatch, correlation metadata, and deployment-provided authentication boundaries.',
     components: [
-      { name: 'Secure REST & gRPC APIs', type: 'Protocol Layer', description: 'Sub-millisecond API gateways with automated rate limiting and schema validation.', status: 'Active' as const },
-      { name: 'Native Platform SDKs', type: 'iOS, Android, React, Node, Python', description: 'Client-side and server-side libraries with built-in retry and streaming support.', status: 'Active' as const },
-      { name: 'Tenant Isolation Engine', type: 'Cryptographic Boundary', description: 'Hardware-backed multi-tenant isolation guaranteeing zero cross-organization leakage.', status: 'Active' as const },
+      { name: 'Versioned HTTP and WSGI APIs', type: 'Protocol Layer', description: 'Mounted-service routes with discovery, correlation, and per-service authentication boundaries.', status: 'Reference Available' as const },
+      { name: 'Python SDK Surfaces', type: 'Python', description: 'Local/reference client surfaces exist; no hosted SDK or managed developer-key service is established.', status: 'Reference Available' as const },
+      { name: 'Tenant Principal Boundary', type: 'Policy Boundary', description: 'Tenant identity comes from verified authentication and must be enforced by deployed storage and authorization controls.', status: 'Active' as const },
       { name: 'Data Permissions & Consent', type: 'Policy Engine', description: 'Granular user-level consent enforcement and automatic data expiration.', status: 'Active' as const }
     ]
   },
@@ -384,10 +384,10 @@ export const ARCHITECTURE_LAYERS = [
       { name: 'PAMHA-Core', type: 'Foundation Model', description: 'Specialized language model trained on mental-health linguistic nuances.', status: 'In Development' as const },
       { name: 'PAMHA-Insights', type: 'Analytics Module', description: 'Transforms authorized data into explainable cognitive patterns.', status: 'Reference Available' as const },
       { name: 'PAMHA-Score', type: 'Scoring Engine', description: 'Longitudinal, explainable mental wellbeing measurement.', status: 'Reference Available' as const },
-      { name: 'PAMHA-Memory', type: 'Context Continuity', description: 'Consent-governed memory store with granular revocation.', status: 'In Development' as const },
-      { name: 'PAMHA-Safety', type: 'Guardrail System', description: 'Provider-gated risk and host escalation boundaries.', status: 'In Development' as const },
-      { name: 'PAMHA-Adapt', type: 'Personalisation Engine', description: 'Calibrates tone and depth to user cognitive state.', status: 'In Development' as const },
-      { name: 'PAMHA-Converse', type: 'Dialogue Engine', description: 'Conversation adapter requiring external generation and safety providers.', status: 'In Development' as const },
+      { name: 'PAMHA-Memory', type: 'Context Continuity', description: 'Longitudinal state is a reference boundary; the product module is not implemented.', status: 'Not Implemented' as const },
+      { name: 'PAMHA-Safety', type: 'Guardrail System', description: 'Provider-gated risk and host escalation boundaries.', status: 'Not Implemented' as const },
+      { name: 'PAMHA-Adapt', type: 'Personalisation Engine', description: 'No platform-wide adaptation product is implemented.', status: 'Not Implemented' as const },
+      { name: 'PAMHA-Converse', type: 'Dialogue Engine', description: 'Conversation adapter requiring external generation and safety providers.', status: 'Not Implemented' as const },
       { name: 'PAMHA-Verify', type: 'Credential Verifier', description: 'Provider-backed professional registration verification.', status: 'Reference Available' as const }
     ]
   },

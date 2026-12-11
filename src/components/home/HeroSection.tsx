@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
     {
       id: 'mental_health_app',
       name: 'Mental-Health Apps',
-      protocol: 'REST / WebSocket',
+      protocol: 'Reference HTTP',
       activeModules: ['PAMHA-Converse', 'PAMHA-Safety'],
       description: 'Companion apps can integrate scoped conversational, consent, and external safety-routing boundaries.'
     },
@@ -34,9 +34,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
     {
       id: 'healthcare_org',
       name: 'Healthcare Networks',
-      protocol: 'Dedicated VPC / gRPC',
+      protocol: 'Deployment-Defined',
       activeModules: ['PAMHA-Core', 'PAMHA-Safety'],
-      description: 'Hospitals deploying authorised, non-diagnostic pre-intake wellbeing triage with zero clinical claims.'
+      description: 'Hospitals evaluating non-diagnostic knowledge, assessment, and structured review boundaries.'
     }
   ];
 
@@ -111,7 +111,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               </h2>
             </div>
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-              <span className="text-emerald-400 font-semibold">Live Architecture</span>
+              <span className="text-slate-400 font-semibold">Repository Architecture</span>
               <span aria-hidden="true">/</span>
               <span>Tenant Enclave V2.4</span>
             </div>
@@ -140,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                   <span className="text-[11px] font-mono text-indigo-300">Modular Orchestration Engine</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Powers language reasoning, continuous wellbeing scoring, consent-gated memory, and therapist verification through high-throughput, low-latency microservice pipelines.
+                  Provides bounded engine, score, knowledge, recommendation, and verification contracts. Provider configuration and production hosting remain deployment responsibilities.
                 </p>
               </div>
             </div>

@@ -25,7 +25,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onNavigate }) 
             Intelligence for the entire mental-health ecosystem.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            From consumer wellness applications to hospital triage networks and statutory verification systems, PAMHA modular infrastructure adapts to diverse operational requirements.
+            Mental-health applications, digital wellness platforms, professional networks, healthcare organisations, and research teams can evaluate PAMHA through bounded integration contracts.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ onNavigate }) 
             </p>
             <div className="pt-2 text-xs text-emerald-400 font-mono flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
-              <span>Measurable Impact: {activeUseCase.valueDelivered}</span>
+              <span>Integration Boundary: {activeUseCase.valueDelivered}</span>
             </div>
           </div>
 

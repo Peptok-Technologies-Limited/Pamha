@@ -13,7 +13,7 @@ export type PageId =
   | 'contact'
   | 'docs';
 
-export type ModuleStatus = 'Operational' | 'Reference Available' | 'In Development' | 'Planned';
+export type ModuleStatus = 'Reference Available' | 'Partially Implemented' | 'Architectural Boundary' | 'Not Implemented' | 'In Development' | 'Planned';
 
 export interface PamhaModule {
   id: string;

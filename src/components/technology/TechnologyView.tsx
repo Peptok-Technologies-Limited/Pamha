@@ -57,7 +57,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 <span>PAMHA-CORE</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mt-1">
-                PAMHA-Core: Domain-Tuned Foundation Modeling
+                PAMHA-Core: Foundation-Model R&D
               </h2>
             </div>
             <StatusBadge status="In Development" />
@@ -78,11 +78,11 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-indigo-400 font-mono mt-0.5">•</span>
-                  <span><strong>Reflective Inquiry Alignment:</strong> Reinforcement learning from clinical feedback (RLCF) tuned specifically for non-judgmental, exploratory dialogue.</span>
+                  <span><strong>Post-training R&D:</strong> SFT and preference-training mechanics exist locally; human-reviewed stage data and aligned checkpoints remain outstanding.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-indigo-400 font-mono mt-0.5">•</span>
-                  <span><strong>Zero-Diagnosis Boundary:</strong> Architectural constraints preventing the model from declaring medical diagnoses or prescribing pharmaceuticals.</span>
+                  <span><strong>Non-diagnostic Boundary:</strong> Contracts require explicit non-diagnostic limits and professional judgment; no clinical release is established.</span>
                 </li>
               </ul>
             </div>
@@ -93,24 +93,24 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Architecture Spec:</span>
-                  <span className="text-emerald-400 font-semibold">Completed</span>
+                  <span className="text-slate-400">Decoder architecture:</span>
+                  <span className="text-sky-300 font-semibold">Implemented locally</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Curated Alignment Corpus:</span>
-                  <span className="text-emerald-400 font-semibold">Active Review</span>
+                  <span className="text-slate-400">Approved training corpus:</span>
+                  <span className="text-amber-300 font-semibold">Not established</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Ethical Boundary Benchmarking:</span>
-                  <span className="text-amber-400 font-semibold">In Progress</span>
+                  <span className="text-slate-400">Trained PAMHA checkpoint:</span>
+                  <span className="text-amber-300 font-semibold">Not established</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Inference Optimization:</span>
-                  <span className="text-slate-400 font-semibold">Scheduled</span>
+                  <span className="text-slate-400">Independent safety evaluation:</span>
+                  <span className="text-slate-400 font-semibold">Outstanding</span>
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 font-sans leading-relaxed">
-                During this phase, operational modules leverage managed low-latency inference proxies to deliver immediate commercial value.
+                Reference services exist locally or behind configured providers. No trained PAMHA release or public production model is established.
               </div>
             </div>
           </div>
@@ -126,7 +126,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
               The Intelligence Interplay
             </h2>
             <p className="text-sm text-slate-300 mt-2">
-              How PAMHA coordinates dialogue, longitudinal scoring, safety interceptors, and verification into a synchronous pipeline.
+              How PAMHA composes bounded service contracts, provider decisions, and host-controlled workflows.
             </p>
           </div>
 
@@ -136,10 +136,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 <Workflow className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold text-white">
-                1. Synchronous Safety Intercept
+                1. Consent and Safety Gate
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Every inbound token stream is evaluated in parallel by PAMHA-Safety (&lt;45ms). If acute crisis or self-harm markers are identified, the conversational generator is preempted and emergency escalation flows trigger instantly.
+                Risk routes consume externally issued, current safety decisions. Missing or invalid decisions fail closed; PAMHA does not detect crisis or confirm emergency response.
               </p>
             </div>
 
@@ -148,10 +148,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 <Binary className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold text-white">
-                2. Affective Semantic Decoding
+                2. Authorized Context
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                PAMHA-Converse parses conversational turns for cognitive patterns (overgeneralization, catastrophizing, somatic stress markers) and selects appropriate therapeutic orientations (CBT, ACT, or mindful reflection).
+                Host applications provide purpose-specific consent and opaque subject references. Engine operations distinguish direct reports, platform observations, and model-inferred signals.
               </p>
             </div>
 
@@ -160,10 +160,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 <Cpu className="w-5 h-5" />
               </div>
               <h3 className="text-base font-semibold text-white">
-                3. Longitudinal State Update
+                3. Structured Intelligence
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Interaction signals are dispatched asynchronously to PAMHA-Score and PAMHA-Insights, updating the user\'s longitudinal resilience vector without introducing latency to conversational token delivery.
+                Reference services calculate deterministic scores or descriptive insights, preserve limitations and provenance, and return them to the integrating platform for display and retention.
               </p>
             </div>
           </div>
@@ -189,10 +189,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 HARDWARE-ENCLAVE TENANT ISOLATION
               </div>
               <h3 className="text-base font-semibold text-white">
-                Zero Cross-Tenant Data Mingling
+                Tenant-Scoped Data Boundaries
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Every enterprise tenant operates with independent cryptographic key material. At no point can a query from Organization A access vector representations, cache nodes, or interaction records of Organization B.
+                Tenant identity is required by scoped operations and PostgreSQL RLS/tenant-state patterns exist. Independent deployment verification and key management remain operator responsibilities.
               </p>
             </div>
 
@@ -201,10 +201,10 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 EPHEMERAL INFERENCE OPTION
               </div>
               <h3 className="text-base font-semibold text-white">
-                Zero-Retention Processing
+                Deployment-Specific Retention
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                For clinical and highly confidential workflows, platforms can enable Ephemeral Processing mode: user tokens are processed entirely in volatile memory and purged immediately upon response generation.
+                Retention and erasure must be implemented by the host and backed by production storage controls. The repository does not provide an automatic zero-retention deployment.
               </p>
             </div>
 
@@ -228,7 +228,7 @@ export const TechnologyView: React.FC<TechnologyViewProps> = ({ onNavigate }) =>
                 Direct Regulatory Board Connectors
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                PAMHA-Verify maintains cryptographically signed audit logs of all practitioner identity checks against statutory registries, protecting platforms against administrative negligence claims.
+                PAMHA-Verify routes provider-backed checks and records reviewable status. It does not make an independent legal qualification finding or maintain deployed statutory-registry connections.
               </p>
             </div>
           </div>

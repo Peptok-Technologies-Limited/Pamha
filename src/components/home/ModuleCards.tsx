@@ -68,11 +68,11 @@ export const ModuleCards: React.FC<ModuleCardsProps> = ({ onNavigate, onExploreM
           <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Reference Available: 3</span>
+              <span>Reference Available</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
-              <span>In Development: 5</span>
+              <span>Development Boundaries</span>
             </div>
           </div>
         </div>
@@ -135,7 +135,7 @@ export const ModuleCards: React.FC<ModuleCardsProps> = ({ onNavigate, onExploreM
               Looking for architecture documentation?
             </div>
             <div className="text-xs text-slate-400">
-              Explore how each module integrates via REST, WebSocket streaming, and client SDKs.
+              Explore repository reference routes, provider-gated boundaries, and deployment requirements.
             </div>
           </div>
           <div className="flex items-center gap-3">

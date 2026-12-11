@@ -98,7 +98,7 @@ export const SolutionsView: React.FC<SolutionsViewProps> = ({ onNavigate }) => {
             <div className="lg:col-span-7 space-y-8">
               <div>
                 <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-rose-400 mb-2">
-                  The Operational Challenge
+                  The Integration Challenge
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-4 rounded-lg border border-slate-800">
                   {activeSolution.problem}

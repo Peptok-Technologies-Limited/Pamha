@@ -20,7 +20,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onNavigate }) =>
     {
       icon: MessageSquareWarning,
       title: 'Language Intelligence',
-      challenge: 'Generic LLMs lack specialized affective tokenization, producing sterile responses or clinical over-diagnoses that alienate vulnerable users.'
+      challenge: 'General-purpose models require additional domain, consent, evidence, and safety boundaries before use in mental-health workflows.'
     },
     {
       icon: HeartHandshake,
@@ -40,7 +40,7 @@ export const ProblemSection: React.FC<ProblemSectionProps> = ({ onNavigate }) =>
     {
       icon: Clock,
       title: 'Contextual Memory',
-      challenge: 'Retaining conversational continuity across weeks requires strict user-governed consent controls and instant right-to-erasure guarantees.'
+      challenge: 'Longitudinal context requires purpose-specific consent, correction, retention, deletion propagation, and transparent provenance.'
     },
     {
       icon: ShieldAlert,

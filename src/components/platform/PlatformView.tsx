@@ -70,11 +70,11 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Cryptographic tenant enclaves</span>
+                  <span>Deployment-configured tenant principals and scopes</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Zero UI or branding requirements</span>
+                  <span>Host-controlled UI and identity</span>
                 </div>
               </div>
             </div>
@@ -136,7 +136,7 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
               </div>
               <div className="text-xs font-mono text-slate-400 flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-indigo-400" />
-                <span>Zero-Trust Verification</span>
+                <span>Deployment-Defined Verification</span>
               </div>
             </div>
 
@@ -193,7 +193,7 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                 Multi-Tenant Isolation
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Tenant data is encrypted using customer-managed cryptographic keys (CMEK). Tenant spaces are partitioned at the database, memory cache, and vector store levels with zero cross-tenant query execution.
+                Tenant identity is derived from verified authentication and applied to tenant-scoped contracts. CMEK, database RLS, encryption, and cross-tenant controls depend on the deployed operator configuration.
               </p>
             </div>
 
@@ -205,7 +205,7 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                 API-First Architecture
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Every PAMHA capability is accessible through standard OpenAPI 3.1 REST specs, streaming Server-Sent Events (SSE), and gRPC service contracts with full backwards-compatibility versioning.
+                PAMHA exposes versioned WSGI and HTTP contracts for discovery and configured services. OpenAPI coverage is staged: a static discovery document does not merge every legacy service contract.
               </p>
             </div>
 
@@ -217,7 +217,7 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
                 Consent Governance
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Built-in consent scope checking ensures user information is only processed for explicitly authorized categories. Right to be Forgotten requests are completed deterministically within 500ms.
+                Subject operations require purpose-specific consent and verified tenant identity. The integrating platform remains responsible for consent verification, deletion propagation, retention, and audit storage.
               </p>
             </div>
           </div>
@@ -230,7 +230,7 @@ export const PlatformView: React.FC<PlatformViewProps> = ({ onNavigate }) => {
               Ready to integrate PAMHA into your stack?
             </h3>
             <p className="text-sm text-slate-300 mt-1">
-              Explore API specifications in the developer portal or test live simulated requests.
+              Explore API specifications and the explicitly labeled preview in the developer portal.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">

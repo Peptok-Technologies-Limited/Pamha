@@ -133,7 +133,7 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
       title: 'Development',
       subtitle: 'Platform & Foundational Model Engineering',
       description:
-        'Advance engineering of Peptok’s mental-health social networking platform alongside continued R&D on PAMHA-Core—our domain-specific foundational AI model—and consent-governed memory modules.'
+        "Advance Peptok's reference integration while continuing PAMHA-Core foundation-model R&D and governed longitudinal-state development."
     },
     {
       index: '02',
@@ -277,7 +277,7 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
                 Mental-Health Social Networking Platform
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Peptok’s connected mental-wellbeing platform creates safe, supportive spaces for individuals alongside verified professional pathways—serving as PAMHA’s live reference implementation and validating real-world engagement workflows.
+                Peptok is the intended first reference implementation for PAMHA infrastructure. Any integration status must be verified separately; repository capabilities and live Peptok deployments are not interchangeable.
               </p>
               <div className="pt-3 border-t border-slate-800/80 text-xs font-mono text-indigo-300">
                 Direct Consumer &amp; Community Reach · Reference Implementation
@@ -295,7 +295,7 @@ export const InvestorsView: React.FC<InvestorsViewProps> = ({ onNavigate }) => {
                 PAMHA Foundational AI &amp; Backend Layer
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                An independent, commercially licensable Mental Health Backend Intelligence Layer—combining a domain-specific foundational AI model (PAMHA-Core) with operational APIs for conversational intelligence, scoring, insights, safety, and practitioner verification.
+                An independent mental-health intelligence infrastructure project combining model-R&D foundations with reference APIs for scoring, insights, knowledge, recommendations, longitudinal state, and provider-backed professional verification. A trained PAMHA release and standalone safety/conversation products are not yet established.
               </p>
               <div className="pt-3 border-t border-slate-800/80 text-xs font-mono text-indigo-300">
                 B2B &amp; Enterprise API Licensing · Platform-Agnostic Architecture

@@ -30,7 +30,7 @@ export const PeptokReferenceSection: React.FC<PeptokReferenceSectionProps> = ({ 
               </h2>
 
               <p className="text-base text-slate-300 leading-relaxed">
-                Peptok is the first platform integrating PAMHA's intelligence infrastructure. The integration demonstrates how independent mental-health platforms can use PAMHA to power personalised, intelligent and responsive digital experiences.
+                Peptok is PAMHA's first intended integration and reference implementation. PAMHA remains a separate, platform-neutral infrastructure project; specific Peptok integrations must be distinguished from repository reference capabilities.
               </p>
 
               <div className="space-y-3 pt-2 text-sm text-slate-300">
@@ -38,7 +38,7 @@ export const PeptokReferenceSection: React.FC<PeptokReferenceSectionProps> = ({ 
                   <div className="w-5 h-5 rounded-full bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
                     <Check className="w-3 h-3" />
                   </div>
-                  <span>Real-time conversational grounding via PAMHA-Converse API endpoints.</span>
+                  <span>Planned conversational integration; PAMHA-Converse is not implemented as a product module.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <div className="w-5 h-5 rounded-full bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
@@ -50,7 +50,7 @@ export const PeptokReferenceSection: React.FC<PeptokReferenceSectionProps> = ({ 
                   <div className="w-5 h-5 rounded-full bg-emerald-950/80 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
                     <Check className="w-3 h-3" />
                   </div>
-                  <span>Longitudinal resilience index computations powered by PAMHA-Score.</span>
+                  <span>Reference-score and longitudinal contracts exist; no validated clinical outcome or successful deployment is claimed.</span>
                 </div>
               </div>
 
@@ -79,7 +79,7 @@ export const PeptokReferenceSection: React.FC<PeptokReferenceSectionProps> = ({ 
             <div className="lg:col-span-5 p-6 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                 <span className="text-xs font-mono text-slate-400 uppercase">Architecture Independence</span>
-                <span className="text-xs font-mono text-emerald-400">Audited Enclave</span>
+                <span className="text-xs font-mono text-slate-400">Deployment-Defined</span>
               </div>
 
               <div className="space-y-3 text-xs font-mono text-slate-300">

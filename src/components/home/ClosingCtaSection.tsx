@@ -53,7 +53,7 @@ export const ClosingCtaSection: React.FC<ClosingCtaSectionProps> = ({ onNavigate
         <div className="mt-8 text-xs font-mono text-slate-400 flex items-center justify-center gap-4 flex-wrap">
           <span>Dedicated Enclaves Available</span>
           <span aria-hidden="true">·</span>
-          <span>Multi-Tenant SDKs</span>
+          <span>Versioned API Contracts</span>
           <span aria-hidden="true">·</span>
           <span>Peptok Technologies Limited</span>
         </div>

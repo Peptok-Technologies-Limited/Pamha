@@ -32,25 +32,19 @@ export const DevelopersView: React.FC<DevelopersViewProps> = ({
   const [activeCodeTab, setActiveCodeTab] = useState<'typescript' | 'python' | 'curl'>('typescript');
   const [copiedCode, setCopiedCode] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
-  const [simulationResult, setSimulationResult] = useState<ReturnType<typeof generateSimulationResponse> | null>(() => {
-    return generateSimulationResponse(initialModuleId, {});
-  });
+  const [simulationResult, setSimulationResult] = useState<ReturnType<typeof generateSimulationResponse> | null>(null);
 
   const activeModule = PAMHA_MODULES.find(m => m.id === selectedModuleId) || PAMHA_MODULES[6]; // converse by default
 
   const handleRunSimulation = () => {
-    setIsSimulating(true);
-    setTimeout(() => {
-      const res = generateSimulationResponse(selectedModuleId, activeModule.sampleRequest);
-      setSimulationResult(res);
-      setIsSimulating(false);
-    }, 450);
+    setIsSimulating(false);
+    setSimulationResult(null);
   };
 
   const handleModuleSelect = (modId: string) => {
     setSelectedModuleId(modId);
     const mod = PAMHA_MODULES.find(m => m.id === modId) || activeModule;
-    setSimulationResult(generateSimulationResponse(modId, mod.sampleRequest));
+    setSimulationResult(null);
   };
 
   // Generate code snippet dynamically based on tab and active module
@@ -89,7 +83,7 @@ print(response.status_code)
 print(response.json())`;
     }
 
-    return `curl -X POST https://api.pamha.peptok.tech${endpoint} \\
+    return `curl -X POST https://api.example.org${endpoint} \\
   -H "Authorization: Bearer $PAMHA_API_KEY" \\
   -H "X-PAMHA-Tenant-ID: your_org_tenant_id" \\
   -H "Content-Type: application/json" \\
@@ -103,16 +97,16 @@ print(response.json())`;
   };
 
   const docChapters = [
-    { num: '01', title: 'Getting Started', desc: 'SDK installation and rapid tenant provisioning' },
-    { num: '02', title: 'Authentication & Tokens', desc: 'HMAC signing, Bearer tokens, and short-lived session grants' },
-    { num: '03', title: 'Tenant Architecture', desc: 'Configuring cryptographic tenant separation and CMEK' },
-    { num: '04', title: 'Conversation APIs', desc: 'Stateful multi-turn dialogue with streaming SSE' },
-    { num: '05', title: 'Insights APIs', desc: 'Asynchronous reflection parsing and theme extraction' },
-    { num: '06', title: 'Score APIs', desc: 'Longitudinal resilience and wellbeing mathematical scoring' },
-    { num: '07', title: 'Memory APIs', desc: 'Consent-governed episodic stores and Right to be Forgotten' },
-    { num: '08', title: 'Safety and Risk APIs', desc: 'Host-configured external assessment and escalation boundaries' },
-    { num: '09', title: 'Verification APIs', desc: 'Live statutory registry verification and webhook alerts' },
-    { num: '10', title: 'Error Codes & Retries', desc: 'Standardized RFC-7807 error responses and exponential backoff' },
+    { num: '01', title: 'Discovery', desc: 'Capability and engine registry routes' },
+    { num: '02', title: 'Authentication', desc: 'OIDC bearer tokens and trusted Cognito-style adapters' },
+    { num: '03', title: 'Tenant and Consent', desc: 'Tenant principals, purpose scopes, and host consent verification' },
+    { num: '04', title: 'Knowledge APIs', desc: 'Governed search, retrieval, and guarded answer boundaries' },
+    { num: '05', title: 'Insights APIs', desc: 'Descriptive structured-trend reports' },
+    { num: '06', title: 'Score APIs', desc: 'Provisional deterministic wellbeing scoring' },
+    { num: '07', title: 'Longitudinal APIs', desc: 'Observation, snapshot, retraction, and erasure contracts' },
+    { num: '08', title: 'Risk Boundaries', desc: 'External assessor and host escalation interfaces' },
+    { num: '09', title: 'Verification APIs', desc: 'Provider-backed professional verification and human review' },
+    { num: '10', title: 'Errors and Versioning', desc: 'Service-specific errors and additive v1 compatibility' },
   ];
 
   return (
@@ -128,7 +122,7 @@ print(response.json())`;
             Integrate mental-health intelligence into your application.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed text-balance">
-            Connect to PAMHA via platform-native SDKs, REST endpoints, and WebSocket channels. Built for developer productivity with structured OpenAPI schemas and strict backward compatibility.
+            Discover PAMHA capabilities through versioned HTTP contracts. Tenant, credential, consent, provider, and production gateway responsibilities remain deployment-specific.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
@@ -195,7 +189,7 @@ print(response.json())`;
           </div>
         </div>
 
-        {/* Live Interactive API Playground / Simulator */}
+        {/* API Reference Preview */}
         <div className="mb-20 rounded-2xl border border-slate-800 bg-[#0B1120] overflow-hidden shadow-2xl">
           
           <div className="p-5 sm:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#090E1A]">
@@ -295,12 +289,12 @@ print(response.json())`;
 
             </div>
 
-            {/* Right Column: Live Simulated Response Output */}
+            {/* Right Column: Preview Status */}
             <div className="lg:col-span-6 p-5 sm:p-6 bg-[#090E1A] flex flex-col justify-between space-y-4">
               
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400">RESPONSE PAYLOAD (RFC-7807)</span>
+                  <span className="text-slate-400">PREVIEW RESPONSE STATUS</span>
                   {simulationResult && (
                     <div className="flex items-center gap-2">
                       <span className="text-emerald-400 font-semibold">{simulationResult.statusCode} {simulationResult.statusText}</span>

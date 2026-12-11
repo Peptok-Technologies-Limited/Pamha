@@ -19,7 +19,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
   const ethicalPrinciples = [
     {
       title: 'Zero Diagnostic Overreach',
-      description: 'PAMHA enforces hard architectural boundaries against clinical diagnoses, psychiatric categorization, or prescription suggestions. Our systems support emotional reflection and triage, never replacing certified medical clinicians.'
+      description: 'PAMHA defines non-diagnostic boundaries in its contracts. It does not independently diagnose, prescribe, or replace qualified clinicians.'
     },
     {
       title: 'Human-Centered Clinical Respect',

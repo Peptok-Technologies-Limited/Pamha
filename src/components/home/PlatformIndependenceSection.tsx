@@ -19,18 +19,18 @@ export const PlatformIndependenceSection: React.FC<PlatformIndependenceSectionPr
   const pillars = [
     {
       icon: Palette,
-      title: 'Zero Interface Imposition',
+      title: 'Host-Controlled Experience',
       desc: 'Your brand, your design system, your user journeys. PAMHA provides pure backend intelligence—we never dictate buttons, fonts, or user flows.'
     },
     {
       icon: DatabaseZap,
-      title: 'Tenant-Level Data Isolation',
-      desc: 'Each organization operates in a cryptographically isolated tenant enclave. Your proprietary data never mingles with other customers.'
+      title: 'Tenant-Level Data Boundaries',
+      desc: 'Tenant identity is derived from verified authentication and applied by mounted services. Production isolation requires the deployment database, encryption, and access controls.'
     },
     {
       icon: KeyRound,
-      title: 'Zero User Identity Leakage',
-      desc: 'Integrate using pseudonymized user identifiers. PAMHA never requires real names, personal contact records, or national ID numbers.'
+      title: 'Opaque Subject References',
+      desc: 'Subject operations accept opaque references. The host remains responsible for identity, consent, evidence storage, and data retention.'
     },
     {
       icon: ServerCog,
@@ -40,12 +40,12 @@ export const PlatformIndependenceSection: React.FC<PlatformIndependenceSectionPr
     {
       icon: Layers,
       title: 'Modular Capability Selection',
-      desc: 'License only what you need. Adopt conversational intelligence today, add professional verification tomorrow, or deploy full-stack intelligence.'
+      desc: 'Evaluate reference contracts individually. Not-implemented product modules must not be represented as selectable hosted capabilities.'
     },
     {
       icon: Cpu,
       title: 'Flexible Deployment Options',
-      desc: 'Deploy via global managed multi-tenant cloud or dedicated private VPC enclaves with custom data residency controls.'
+      desc: 'A deployment operator chooses an integration topology; managed hosting and private deployments are not bundled by the repository.'
     }
   ];
 
@@ -102,7 +102,7 @@ export const PlatformIndependenceSection: React.FC<PlatformIndependenceSectionPr
                 How PAMHA differs from generic foundation model APIs
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Generic LLMs require you to engineer, validate, and certify mental-health prompt guardrails, longitudinal scoring algorithms, and therapist verification scrapers from scratch. PAMHA delivers them as certified, out-of-the-box infrastructure modules.
+                Generic models require integrators to define consent, safety, longitudinal, and evidence boundaries. PAMHA provides reference contracts and staged engine infrastructure, but providers and production controls remain deployment work.
               </p>
             </div>
 

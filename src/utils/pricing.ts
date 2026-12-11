@@ -58,7 +58,7 @@ export const COMMERCIAL_PLANS: CommercialPlan[] = [
     includedCredits: 10000,
     overageRatePer1k: 12,
     features: [
-      'Production API access',
+      'Entitlement-based API access when a published plan and deployment are configured',
       'Standard intelligence endpoints',
       'API key management',
       'Usage dashboard',
